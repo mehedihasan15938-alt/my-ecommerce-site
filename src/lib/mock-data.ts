@@ -67,7 +67,7 @@ export const products = [
     category: 'Books',
     brand: 'HarperOne',
     size: 'Paperback',
-    description: 'Paulo Coelho\'s enchanting novel has inspired a devoted following around the world.',
+    description: "Paulo Coelho's enchanting novel has inspired a devoted following around the world.",
     reviews: [],
   },
   {
@@ -137,7 +137,7 @@ export const products = [
     category: 'Home Goods',
     brand: 'KitchenPro',
     size: '8 inch',
-    description: 'A high-carbon stainless steel chef\'s knife for precision cutting. The perfect tool for any home cook or professional chef.',
+    description: "A high-carbon stainless steel chef's knife for precision cutting. The perfect tool for any home cook or professional chef.",
     reviews: [],
   },
   {
