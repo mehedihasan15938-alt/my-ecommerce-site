@@ -21,8 +21,9 @@ import Link from 'next/link';
 import { useToast } from "@/hooks/use-toast";
 
 type Review = { id: number; author: string; rating: number; comment: string };
+type Product = typeof allProducts[0];
 
-const ProductCard = ({ product }: { product: typeof allProducts[0] }) => (
+const ProductCard = ({ product }: { product: Product }) => (
     <Card className="w-full max-w-sm overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
       <CardHeader className="p-0">
         <Link href={`/products/${product.id}`} className="block">
@@ -63,53 +64,56 @@ const ProductCard = ({ product }: { product: typeof allProducts[0] }) => (
   );
 
 export default function ProductDetailPage() {
-  const { toast } = useToast();
   const params = useParams();
   const productId = typeof params.id === 'string' ? params.id : '';
   const product = allProducts.find(p => p.id === productId);
-
-  // If the product is not found, call notFound() immediately at the top level.
-  if (!product) {
-    notFound();
-  }
   
-  const [mainImage, setMainImage] = useState(product.images[0]);
-  const [reviews, setReviews] = useState<Review[]>(product.reviews);
+  // This must be a client component to use hooks, so we can't use `notFound()` at the top level before hooks.
+  // We'll handle the "not found" case inside the component's render logic after hooks.
+
+  const { toast } = useToast();
+  const [mainImage, setMainImage] = useState(product?.images[0] || '');
+  const [reviews, setReviews] = useState<Review[]>(product?.reviews || []);
   const [newReview, setNewReview] = useState({ author: '', rating: 0, comment: '' });
-  const [recommendedProducts, setRecommendedProducts] = useState<typeof allProducts>([]);
+  const [recommendedProducts, setRecommendedProducts] = useState<Product[]>([]);
   const [loadingRecs, setLoadingRecs] = useState(true);
 
   useEffect(() => {
-    // The product is guaranteed to exist here due to the check above.
-    setMainImage(product.images[0]);
-    setReviews(product.reviews);
-    const fetchRecommendations = async () => {
-      try {
-        // Mock browsing history for demonstration
-        const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
-        const recommendations = await getProductRecommendations({
-          browsingHistory,
-          currentProductId: product.id,
-        });
-        
-        // In a real app, you'd fetch product details for these IDs.
-        // For this mock, we'll just filter existing products.
-        // We will also simulate some IDs returned by AI.
-        const simulatedAiRecs = recommendations.recommendedProductIds.length > 0 ? recommendations.recommendedProductIds : ['prod_2', 'prod_6', 'prod_7', 'prod_11'];
-        const recProducts = allProducts.filter(p => simulatedAiRecs.includes(p.id) && p.id !== product.id);
-        setRecommendedProducts(recProducts);
-      } catch (error) {
-        console.error("Failed to get product recommendations:", error);
-        // Fallback to simple category-based recommendations
-        const fallbackRecs = allProducts.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
-        setRecommendedProducts(fallbackRecs);
-      } finally {
-        setLoadingRecs(false);
-      }
-    };
+    if (product) {
+      setMainImage(product.images[0]);
+      setReviews(product.reviews);
+      const fetchRecommendations = async () => {
+        setLoadingRecs(true);
+        try {
+          // Mock browsing history for demonstration
+          const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
+          const recommendations = await getProductRecommendations({
+            browsingHistory,
+            currentProductId: product.id,
+          });
+          
+          const simulatedAiRecs = recommendations.recommendedProductIds.length > 0 ? recommendations.recommendedProductIds : ['prod_2', 'prod_6', 'prod_7', 'prod_11'];
+          const recProducts = allProducts.filter(p => simulatedAiRecs.includes(p.id) && p.id !== product.id);
+          setRecommendedProducts(recProducts);
+        } catch (error) {
+          console.error("Failed to get product recommendations:", error);
+          // Fallback to simple category-based recommendations
+          const fallbackRecs = allProducts.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+          setRecommendedProducts(fallbackRecs);
+        } finally {
+          setLoadingRecs(false);
+        }
+      };
 
-    fetchRecommendations();
+      fetchRecommendations();
+    }
   }, [product]);
+
+  if (!product) {
+    // This is the correct place to call notFound in a client component that relies on hooks.
+    notFound();
+    return null; // notFound() throws an error, but this makes TypeScript happy.
+  }
   
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();

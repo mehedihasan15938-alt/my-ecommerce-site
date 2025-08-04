@@ -1,12 +1,7 @@
 
 
-export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games", "Health & Wellness", "Automotive", "Jewelry", "Music", "Industrial & Scientific", "Movies & TV", "Pet Supplies", "Garden & Outdoor", "Baby", "Handmade", "Office Products", "Software", "Video Games", "Arts, Crafts & Sewing", "Luggage & Travel Gear", "Collectibles & Fine Art", "Gift Cards"];
-export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride", "GenericBrandA", "GenericBrandB", "GenericBrandC"];
-
-const pseudoRandom = (seed: number) => {
-    let x = Math.sin(seed) * 10000;
-    return x - Math.floor(x);
-};
+export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games"];
+export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride"];
 
 export const products = [
   {
@@ -181,31 +176,5 @@ export const products = [
     size: '10',
     description: 'Lightweight and responsive running shoes designed for maximum comfort and performance.',
     reviews: [],
-  },
-  ...Array.from({ length: 4988 }, (_, i) => {
-    const productId = 13 + i;
-    const seed = productId;
-    
-    const category = categories[Math.floor(pseudoRandom(seed * 10) * categories.length)];
-    const brand = brands[Math.floor(pseudoRandom(seed * 20) * brands.length)];
-    const price = pseudoRandom(seed * 30) * 49900 + 100;
-    const hasDiscount = pseudoRandom(seed * 40) > 0.5;
-    const rating = pseudoRandom(seed * 50) * 4 + 1;
-    const stock = Math.floor(pseudoRandom(seed * 60) * 200);
-
-    return {
-      id: `prod_${productId}`,
-      name: `Product Name ${productId}`,
-      price: parseFloat(price.toFixed(2)),
-      discountedPrice: hasDiscount ? parseFloat((price * 0.8).toFixed(2)) : null,
-      images: ['https://placehold.co/600x600.png'],
-      rating: parseFloat(rating.toFixed(1)),
-      stock: stock,
-      category: category,
-      brand: brand,
-      size: 'N/A',
-      description: `This is a detailed description for product ${productId}. It highlights the key features and benefits of this amazing item.`,
-      reviews: [],
-    };
-  })
+  }
 ];
