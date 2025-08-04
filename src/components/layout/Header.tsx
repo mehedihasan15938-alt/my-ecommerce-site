@@ -9,6 +9,7 @@ import { Search, ShoppingCart, User, Menu, Heart, ChevronDown } from "lucide-rea
 import React, { useState, useEffect, useRef } from 'react';
 import { products, categories } from "@/lib/mock-data";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import Image from "next/image";
 
 
 export function Header() {
@@ -53,17 +54,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
-           <svg viewBox="0 0 200 120" className="h-12 w-20 text-primary">
-            <g transform="translate(10, 0)">
-                <path d="M40 20 L40 10 C40 0 60 0 60 10 L60 20" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
-                <path d="M70 20 L70 10 C70 0 90 0 90 10 L90 20" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
-                <path d="M20,110 C5,110 0,100 0,85 C0,70 10,65 20,65 C30,65 40,70 40,85 C40,100 35,110 20,110 Z" fill="#E57373"/>
-                <path d="M20,68 C35,68 38,75 38,85 C38,95 33,107 20,107 C7,107 2,95 2,85 C2,75 5,68 20,68 Z" fill="#BDBDBD"/>
-                <path d="M20 68 L20 78" stroke="#9E9E9E" stroke-width="2"/>
-                <path d="M0 85 L-10 80 M-5 90 L-15 85 M0 95 L-10 90" stroke="#00695C" stroke-width="3" stroke-linecap="round"/>
-                <path d="M30 20 H100 L110 100 H20 L30 20 Z" fill="#009688"/>
-            </g>
-           </svg>
+            <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
           <span className="font-bold text-2xl font-headline text-primary">Barakha Shop Ltd</span>
         </Link>
         
@@ -149,17 +140,7 @@ export function Header() {
                     href="/"
                     className="flex items-center gap-2 text-lg font-semibold"
                   >
-                    <svg viewBox="0 0 200 120" className="h-12 w-20 text-primary">
-                        <g transform="translate(10, 0)">
-                            <path d="M40 20 L40 10 C40 0 60 0 60 10 L60 20" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
-                            <path d="M70 20 L70 10 C70 0 90 0 90 10 L90 20" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
-                            <path d="M20,110 C5,110 0,100 0,85 C0,70 10,65 20,65 C30,65 40,70 40,85 C40,100 35,110 20,110 Z" fill="#E57373"/>
-                            <path d="M20,68 C35,68 38,75 38,85 C38,95 33,107 20,107 C7,107 2,95 2,85 C2,75 5,68 20,68 Z" fill="#BDBDBD"/>
-                            <path d="M20 68 L20 78" stroke="#9E9E9E" stroke-width="2"/>
-                            <path d="M0 85 L-10 80 M-5 90 L-15 85 M0 95 L-10 90" stroke="#00695C" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M30 20 H100 L110 100 H20 L30 20 Z" fill="#009688"/>
-                        </g>
-                    </svg>
+                    <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
                     <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
                   </Link>
                 {navLinks.map((link) => (
