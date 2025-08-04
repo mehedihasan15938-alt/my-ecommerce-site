@@ -1,5 +1,5 @@
 
-export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games", "Health & Wellness", "Automotive"];
+export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games", "Health & Wellness", "Automotive", "Jewelry", "Music", "Industrial & Scientific", "Movies & TV", "Pet Supplies", "Garden & Outdoor", "Baby", "Handmade", "Office Products", "Software", "Video Games", "Arts, Crafts & Sewing", "Luggage & Travel Gear", "Collectibles & Fine Art", "Gift Cards"];
 export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride", "GenericBrandA", "GenericBrandB", "GenericBrandC"];
 
 const pseudoRandom = (seed: number) => {
