@@ -67,7 +67,7 @@ const ProductCard = ({ product, view }: { product: typeof products[0], view: 'gr
 
 export default function ProductsPage() {
   const [filters, setFilters] = useState({
-    price: [0, 500],
+    price: [0, 50000],
     categories: [] as string[],
     brands: [] as string[],
     rating: 0,
@@ -144,9 +144,9 @@ export default function ProductsPage() {
             <div className="py-4">
               <h4 className="font-semibold mb-2">Price Range</h4>
               <Slider
-                defaultValue={[0, 500]}
-                max={500}
-                step={10}
+                defaultValue={[0, 50000]}
+                max={50000}
+                step={100}
                 onValueChange={handlePriceChange}
               />
               <div className="flex justify-between text-sm text-muted-foreground mt-2">
@@ -193,7 +193,7 @@ export default function ProductsPage() {
                </div>
             </div>
 
-            <Button className="w-full mt-4" variant="outline" onClick={() => setFilters({ price: [0, 500], categories: [], brands: [], rating: 0 })}>
+            <Button className="w-full mt-4" variant="outline" onClick={() => setFilters({ price: [0, 50000], categories: [], brands: [], rating: 0 })}>
               Clear Filters
             </Button>
           </aside>

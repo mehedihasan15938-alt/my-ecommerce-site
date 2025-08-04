@@ -1,3 +1,7 @@
+
+export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries"];
+export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride", "GenericBrandA", "GenericBrandB", "GenericBrandC"];
+
 export const products = [
   {
     id: 'prod_1',
@@ -172,7 +176,26 @@ export const products = [
     description: 'Lightweight and responsive running shoes designed for maximum comfort and performance.',
     reviews: [],
   },
-];
+  ...Array.from({ length: 4988 }, (_, i) => {
+    const productId = 13 + i;
+    const category = categories[Math.floor(Math.random() * categories.length)];
+    const brand = brands[Math.floor(Math.random() * brands.length)];
+    const price = Math.random() * 50000;
+    const hasDiscount = Math.random() > 0.5;
 
-export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries"];
-export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride"];
+    return {
+      id: `prod_${productId}`,
+      name: `Product Name ${productId}`,
+      price: parseFloat(price.toFixed(2)),
+      discountedPrice: hasDiscount ? parseFloat((price * 0.8).toFixed(2)) : null,
+      images: ['https://placehold.co/600x600.png'],
+      rating: parseFloat((Math.random() * 4 + 1).toFixed(1)),
+      stock: Math.floor(Math.random() * 200),
+      category: category,
+      brand: brand,
+      size: 'N/A',
+      description: `This is a detailed description for product ${productId}. It highlights the key features and benefits of this amazing item.`,
+      reviews: [],
+    }
+  })
+];
