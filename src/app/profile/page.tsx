@@ -1,3 +1,10 @@
+
+"use client";
+
+import { useEffect, useState } from 'react';
+import { getAuth, onAuthStateChanged, User as FirebaseUser } from "firebase/auth";
+import { app } from "@/lib/firebase";
+import { useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -8,14 +15,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Edit, MapPin, Package, Settings, User } from 'lucide-react';
-
-const user = {
-  name: 'John Doe',
-  email: 'john.doe@example.com',
-  initials: 'JD',
-  avatarUrl: 'https://placehold.co/128x128.png',
-};
+import { Edit, MapPin, Package, Settings } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const orders = [
   { id: 'ORD-001', date: '2024-05-20', total: 75.00, status: 'Delivered' },
@@ -24,6 +25,61 @@ const orders = [
 ];
 
 export default function ProfilePage() {
+  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+
+  useEffect(() => {
+    const auth = getAuth(app);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+      } else {
+        router.push('/login');
+      }
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [router]);
+
+  if (loading) {
+    return (
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-grow container mx-auto px-4 py-12">
+          <div className="grid lg:grid-cols-4 gap-8">
+            <aside className="lg:col-span-1">
+              <Card>
+                <CardHeader className="text-center">
+                  <Skeleton className="w-24 h-24 rounded-full mx-auto mb-4" />
+                  <Skeleton className="h-6 w-3/4 mx-auto" />
+                  <Skeleton className="h-4 w-full mx-auto mt-2" />
+                </CardHeader>
+                <CardContent>
+                  <Skeleton className="h-10 w-full" />
+                </CardContent>
+              </Card>
+            </aside>
+            <div className="lg:col-span-3">
+              <Skeleton className="h-10 w-full mb-6" />
+              <Skeleton className="h-96 w-full" />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null; // or a redirect component
+  }
+  
+  const getInitials = (name: string | null) => {
+    if (!name) return 'U';
+    return name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+  }
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -33,10 +89,10 @@ export default function ProfilePage() {
             <Card>
               <CardHeader className="text-center">
                 <Avatar className="w-24 h-24 mx-auto mb-4 border-4 border-primary">
-                  <AvatarImage src={user.avatarUrl} alt={user.name} />
-                  <AvatarFallback>{user.initials}</AvatarFallback>
+                  <AvatarImage src={user.photoURL || 'https://placehold.co/128x128.png'} alt={user.displayName || 'User'} />
+                  <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
                 </Avatar>
-                <CardTitle className="font-headline">{user.name}</CardTitle>
+                <CardTitle className="font-headline">{user.displayName || 'User'}</CardTitle>
                 <CardDescription>{user.email}</CardDescription>
               </CardHeader>
               <CardContent>
@@ -100,11 +156,11 @@ export default function ProfilePage() {
                   <CardContent className="space-y-6">
                     <div className="space-y-2">
                         <Label htmlFor="name">Full Name</Label>
-                        <Input id="name" defaultValue={user.name} />
+                        <Input id="name" defaultValue={user.displayName || ''} />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="email">Email</Label>
-                        <Input id="email" type="email" defaultValue={user.email} />
+                        <Input id="email" type="email" defaultValue={user.email || ''} disabled />
                     </div>
                      <Separator />
                      <div className="space-y-2">

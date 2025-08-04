@@ -12,6 +12,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
+import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import { app } from "@/lib/firebase";
+import { useRouter } from "next/navigation";
+
 
 const signupSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -23,6 +27,7 @@ type SignupFormValues = z.infer<typeof signupSchema>;
 
 export default function SignupPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const form = useForm<SignupFormValues>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
@@ -32,13 +37,23 @@ export default function SignupPage() {
     }
   });
 
-  function onSubmit(data: SignupFormValues) {
-    console.log(data);
-    toast({
-      title: "Account Created!",
-      description: "Welcome to Barakha Shop Ltd!",
-    });
-    form.reset();
+  async function onSubmit(data: SignupFormValues) {
+    const auth = getAuth(app);
+    try {
+      await createUserWithEmailAndPassword(auth, data.email, data.password);
+      toast({
+        title: "Account Created!",
+        description: "Welcome to Barakha Shop Ltd! Please log in.",
+      });
+      router.push('/login');
+    } catch (error: any) {
+      console.error("Signup failed:", error);
+      toast({
+        title: "Signup Failed",
+        description: error.message || "An unexpected error occurred.",
+        variant: "destructive",
+      });
+    }
   }
 
   return (

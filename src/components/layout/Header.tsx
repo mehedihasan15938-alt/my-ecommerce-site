@@ -1,22 +1,60 @@
+
 "use client";
 
 import Link from "next/link";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Search, ShoppingCart, User, Menu, Heart } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Heart, LogOut } from "lucide-react";
 import React, { useState, useEffect, useRef } from 'react';
 import { products } from "@/lib/mock-data";
 import Image from "next/image";
 import { ThemeToggle } from "../theme-toggle";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
+import type { User as FirebaseUser } from "firebase/auth";
+import { app } from "@/lib/firebase";
+import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
+
 
 export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [suggestions, setSuggestions] = useState<typeof products>([]);
   const [isPopoverOpen, setPopoverOpen] = useState(false);
+  const [user, setUser] = useState<FirebaseUser | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const auth = getAuth(app);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const handleLogout = async () => {
+    const auth = getAuth(app);
+    try {
+      await auth.signOut();
+      toast({
+        title: "Logged Out",
+        description: "You have been successfully logged out.",
+      });
+      router.push('/');
+    } catch (error) {
+      console.error("Logout failed:", error);
+      toast({
+        title: "Logout Failed",
+        description: "An error occurred while logging out.",
+        variant: "destructive"
+      });
+    }
+  };
+
 
   useEffect(() => {
     if (searchQuery.length > 1) {
@@ -63,10 +101,7 @@ export function Header() {
                     </Button>
                     </SheetTrigger>
                     <SheetContent side="left">
-                        <SheetTitle>Menu</SheetTitle>
-                        <SheetDescription className="sr-only">
-                            Site navigation links
-                        </SheetDescription>
+                        <SheetTitle className="sr-only">Menu</SheetTitle>
                     <nav className="grid gap-6 text-lg font-medium mt-8">
                         <Link
                             href="/"
@@ -89,10 +124,10 @@ export function Header() {
                 </Link>
             </div>
             
-            <div className="hidden lg:flex flex-grow max-w-xl" ref={searchRef}>
+            <div className="hidden lg:flex flex-grow" ref={searchRef}>
                 <Popover open={isPopoverOpen} onOpenChange={setPopoverOpen}>
                 <PopoverTrigger asChild>
-                    <div className="relative w-full">
+                    <div className="relative w-full max-w-xl">
                     <Input 
                         type="search" 
                         placeholder="Search for products..." 
@@ -145,16 +180,27 @@ export function Header() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem asChild>
-                      <Link href="/profile">Profile</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <Link href="/login">Login</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/signup">Sign Up</Link>
-                    </DropdownMenuItem>
+                    {user ? (
+                      <>
+                        <DropdownMenuItem asChild>
+                          <Link href="/profile">Profile</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={handleLogout}>
+                          <LogOut className="mr-2 h-4 w-4" />
+                          <span>Logout</span>
+                        </DropdownMenuItem>
+                      </>
+                    ) : (
+                      <>
+                        <DropdownMenuItem asChild>
+                          <Link href="/login">Login</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/signup">Sign Up</Link>
+                        </DropdownMenuItem>
+                      </>
+                    )}
                   </DropdownMenuContent>
                 </DropdownMenu>
            </div>
