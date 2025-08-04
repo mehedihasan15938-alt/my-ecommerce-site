@@ -53,77 +53,74 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <div className="flex items-center gap-2">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left">
-                <SheetTitle className="sr-only">Menu</SheetTitle>
-                <SheetDescription className="sr-only">
-                    Site navigation links
-                </SheetDescription>
-              <nav className="grid gap-6 text-lg font-medium mt-8">
-                 <Link
-                    href="/"
-                    className="flex items-center gap-2 text-lg font-semibold"
-                  >
+        <div className="flex items-center gap-4 lg:gap-8">
+            <div className="flex items-center gap-2">
+                <Sheet>
+                    <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className="lg:hidden">
+                        <Menu className="h-6 w-6" />
+                        <span className="sr-only">Toggle menu</span>
+                    </Button>
+                    </SheetTrigger>
+                    <SheetContent side="left">
+                        <SheetTitle>Menu</SheetTitle>
+                        <SheetDescription className="sr-only">
+                            Site navigation links
+                        </SheetDescription>
+                    <nav className="grid gap-6 text-lg font-medium mt-8">
+                        <Link
+                            href="/"
+                            className="flex items-center gap-2 text-lg font-semibold"
+                        >
+                            <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
+                            <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
+                        </Link>
+                        {navLinks.map((link) => (
+                        <Link key={link.href} href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">
+                            {link.label}
+                        </Link>
+                        ))}
+                    </nav>
+                    </SheetContent>
+                </Sheet>
+                <Link href="/" className="flex items-center gap-2">
                     <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
-                    <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
-                  </Link>
-                {navLinks.map((link) => (
-                  <Link key={link.href} href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
-            <Link href="/" className="hidden lg:flex items-center gap-2">
-                <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
-            <span className="font-bold text-2xl font-headline text-primary">Barakha Shop Ltd</span>
-            </Link>
-        </div>
-        
-        <Link href="/" className="lg:hidden flex items-center gap-2">
-            <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={70} height={42} data-ai-hint="logo"/>
-            <span className="font-bold text-xl font-headline text-primary">Barakha Shop Ltd</span>
-        </Link>
-        
-        <div className="hidden lg:flex flex-grow max-w-xl mx-8" ref={searchRef}>
-             <Popover open={isPopoverOpen} onOpenChange={setPopoverOpen}>
-              <PopoverTrigger asChild>
-                <div className="relative w-full">
-                  <Input 
-                    type="search" 
-                    placeholder="Search for products..." 
-                    className="pl-4 pr-10 h-12 text-base"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                  <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10 text-muted-foreground hover:bg-primary hover:text-primary-foreground">
-                    <Search className="h-5 w-5" />
-                  </Button>
-                </div>
-              </PopoverTrigger>
-              <PopoverContent className="w-[var(--radix-popover-trigger-width)] max-h-80 overflow-y-auto">
-                {suggestions.length > 0 ? (
-                  <div className="space-y-2">
-                    {suggestions.map(product => (
-                      <Link href={`/products/${product.id}`} key={product.id} className="block p-2 hover:bg-accent rounded-md" onClick={() => {setPopoverOpen(false); setSearchQuery('');}}>
-                        <p className="font-medium text-sm">{product.name}</p>
-                        <p className="text-xs text-muted-foreground">{product.category}</p>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-center text-muted-foreground">No suggestions found.</p>
-                )}
-              </PopoverContent>
-            </Popover>
+                    <span className="font-bold text-2xl font-headline text-primary hidden md:inline">Barakha Shop Ltd</span>
+                </Link>
+            </div>
+            
+            <div className="hidden lg:flex flex-grow max-w-xl" ref={searchRef}>
+                <Popover open={isPopoverOpen} onOpenChange={setPopoverOpen}>
+                <PopoverTrigger asChild>
+                    <div className="relative w-full">
+                    <Input 
+                        type="search" 
+                        placeholder="Search for products..." 
+                        className="pl-4 pr-10 h-12 text-base"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                    <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10 text-muted-foreground hover:bg-primary hover:text-primary-foreground">
+                        <Search className="h-5 w-5" />
+                    </Button>
+                    </div>
+                </PopoverTrigger>
+                <PopoverContent className="w-[var(--radix-popover-trigger-width)] max-h-80 overflow-y-auto">
+                    {suggestions.length > 0 ? (
+                    <div className="space-y-2">
+                        {suggestions.map(product => (
+                        <Link href={`/products/${product.id}`} key={product.id} className="block p-2 hover:bg-accent rounded-md" onClick={() => {setPopoverOpen(false); setSearchQuery('');}}>
+                            <p className="font-medium text-sm">{product.name}</p>
+                            <p className="text-xs text-muted-foreground">{product.category}</p>
+                        </Link>
+                        ))}
+                    </div>
+                    ) : (
+                    <p className="text-sm text-center text-muted-foreground">No suggestions found.</p>
+                    )}
+                </PopoverContent>
+                </Popover>
+            </div>
         </div>
 
 
