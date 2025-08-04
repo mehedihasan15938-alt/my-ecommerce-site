@@ -5,10 +5,9 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Search, ShoppingCart, User, Menu, Heart, ChevronDown } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Heart } from "lucide-react";
 import React, { useState, useEffect, useRef } from 'react';
-import { products, categories } from "@/lib/mock-data";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { products } from "@/lib/mock-data";
 import Image from "next/image";
 import { ThemeToggle } from "../theme-toggle";
 
@@ -55,7 +54,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <div className="flex items-center gap-2">
-            <Sheet>
+          <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden">
                 <Menu className="h-6 w-6" />
@@ -98,21 +97,10 @@ export function Header() {
              <Popover open={isPopoverOpen} onOpenChange={setPopoverOpen}>
               <PopoverTrigger asChild>
                 <div className="relative w-full">
-                    <div className="absolute inset-y-0 left-0 flex items-center">
-                        <Select defaultValue="all">
-                            <SelectTrigger className="h-full bg-muted border-r-0 rounded-r-none w-[150px]">
-                                <SelectValue placeholder="Categories" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="all">All Categories</SelectItem>
-                                {categories.map(cat => <SelectItem key={cat} value={cat.toLowerCase()}>{cat}</SelectItem>)}
-                            </SelectContent>
-                        </Select>
-                    </div>
                   <Input 
                     type="search" 
                     placeholder="Search for products..." 
-                    className="pl-[160px] h-12 text-base"
+                    className="pl-4 pr-10 h-12 text-base"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
