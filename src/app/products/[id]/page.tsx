@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { products as allProducts } from '@/lib/mock-data';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -61,9 +61,11 @@ const ProductCard = ({ product }: { product: typeof allProducts[0] }) => (
     </Card>
   );
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
+export default function ProductDetailPage() {
   const { toast } = useToast();
-  const product = allProducts.find(p => p.id === params.id);
+  const params = useParams();
+  const productId = typeof params.id === 'string' ? params.id : '';
+  const product = allProducts.find(p => p.id === productId);
   const [mainImage, setMainImage] = useState(product?.images[0] || '');
   const [reviews, setReviews] = useState<Review[]>(product?.reviews || []);
   const [newReview, setNewReview] = useState({ author: '', rating: 0, comment: '' });
@@ -72,6 +74,8 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
   useEffect(() => {
     if (product) {
+      setMainImage(product.images[0]);
+      setReviews(product.reviews);
       const fetchRecommendations = async () => {
         try {
           // Mock browsing history for demonstration
@@ -102,7 +106,14 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   }, [product]);
 
   if (!product) {
-    notFound();
+    // Let's return a loading state or notFound() if called during render
+    useEffect(() => {
+        if(!product) {
+            notFound();
+        }
+    }, [product]);
+
+    return <div>Loading...</div>; // Or some loading spinner
   }
   
   const handleReviewSubmit = (e: React.FormEvent) => {
