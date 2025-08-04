@@ -68,6 +68,7 @@ export default function ProductDetailPage() {
   const productId = typeof params.id === 'string' ? params.id : '';
   const product = allProducts.find(p => p.id === productId);
 
+  // If the product is not found, call notFound() immediately at the top level.
   if (!product) {
     notFound();
   }
@@ -79,36 +80,35 @@ export default function ProductDetailPage() {
   const [loadingRecs, setLoadingRecs] = useState(true);
 
   useEffect(() => {
-    if (product) {
-      setMainImage(product.images[0]);
-      setReviews(product.reviews);
-      const fetchRecommendations = async () => {
-        try {
-          // Mock browsing history for demonstration
-          const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
-          const recommendations = await getProductRecommendations({
-            browsingHistory,
-            currentProductId: product.id,
-          });
-          
-          // In a real app, you'd fetch product details for these IDs.
-          // For this mock, we'll just filter existing products.
-          // We will also simulate some IDs returned by AI.
-          const simulatedAiRecs = recommendations.recommendedProductIds.length > 0 ? recommendations.recommendedProductIds : ['prod_2', 'prod_6', 'prod_7', 'prod_11'];
-          const recProducts = allProducts.filter(p => simulatedAiRecs.includes(p.id) && p.id !== product.id);
-          setRecommendedProducts(recProducts);
-        } catch (error) {
-          console.error("Failed to get product recommendations:", error);
-          // Fallback to simple category-based recommendations
-          const fallbackRecs = allProducts.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
-          setRecommendedProducts(fallbackRecs);
-        } finally {
-          setLoadingRecs(false);
-        }
-      };
+    // The product is guaranteed to exist here due to the check above.
+    setMainImage(product.images[0]);
+    setReviews(product.reviews);
+    const fetchRecommendations = async () => {
+      try {
+        // Mock browsing history for demonstration
+        const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
+        const recommendations = await getProductRecommendations({
+          browsingHistory,
+          currentProductId: product.id,
+        });
+        
+        // In a real app, you'd fetch product details for these IDs.
+        // For this mock, we'll just filter existing products.
+        // We will also simulate some IDs returned by AI.
+        const simulatedAiRecs = recommendations.recommendedProductIds.length > 0 ? recommendations.recommendedProductIds : ['prod_2', 'prod_6', 'prod_7', 'prod_11'];
+        const recProducts = allProducts.filter(p => simulatedAiRecs.includes(p.id) && p.id !== product.id);
+        setRecommendedProducts(recProducts);
+      } catch (error) {
+        console.error("Failed to get product recommendations:", error);
+        // Fallback to simple category-based recommendations
+        const fallbackRecs = allProducts.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+        setRecommendedProducts(fallbackRecs);
+      } finally {
+        setLoadingRecs(false);
+      }
+    };
 
-      fetchRecommendations();
-    }
+    fetchRecommendations();
   }, [product]);
   
   const handleReviewSubmit = (e: React.FormEvent) => {
@@ -290,5 +290,3 @@ export default function ProductDetailPage() {
     </div>
   );
 }
-
-    
