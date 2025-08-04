@@ -53,11 +53,17 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
-           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="h-10 w-10 text-primary">
-            <path fill="currentColor" d="M50,5.3c-24.7,0-44.7,20-44.7,44.7s20,44.7,44.7,44.7s44.7-20,44.7-44.7S74.7,5.3,50,5.3z M71.2,50 c0,11.7-9.5,21.2-21.2,21.2S28.8,61.7,28.8,50S38.3,28.8,50,28.8S71.2,38.3,71.2,50z"/>
-            <path fill="var(--background)" d="M50,14.7c-19.5,0-35.3,15.8-35.3,35.3s15.8,35.3,35.3,35.3s35.3-15.8,35.3-35.3S69.5,14.7,50,14.7z M50,71.2 C38.3,71.2,28.8,61.7,28.8,50S38.3,28.8,50,28.8S71.2,38.3,71.2,50S61.7,71.2,50,71.2z"/>
-            <text x="50" y="60" fontFamily="'Poppins', sans-serif" fontSize="30" fill="currentColor" textAnchor="middle" fontWeight="bold">B</text>
-          </svg>
+           <svg viewBox="0 0 200 120" className="h-12 w-20 text-primary">
+            <g transform="translate(10, 0)">
+                <path d="M40 20 L40 10 C40 0 60 0 60 10 L60 20" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
+                <path d="M70 20 L70 10 C70 0 90 0 90 10 L90 20" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
+                <path d="M20,110 C5,110 0,100 0,85 C0,70 10,65 20,65 C30,65 40,70 40,85 C40,100 35,110 20,110 Z" fill="#E57373"/>
+                <path d="M20,68 C35,68 38,75 38,85 C38,95 33,107 20,107 C7,107 2,95 2,85 C2,75 5,68 20,68 Z" fill="#BDBDBD"/>
+                <path d="M20 68 L20 78" stroke="#9E9E9E" stroke-width="2"/>
+                <path d="M0 85 L-10 80 M-5 90 L-15 85 M0 95 L-10 90" stroke="#00695C" stroke-width="3" stroke-linecap="round"/>
+                <path d="M30 20 H100 L110 100 H20 L30 20 Z" fill="#009688"/>
+            </g>
+           </svg>
           <span className="font-bold text-2xl font-headline text-primary">Barakha Shop Ltd</span>
         </Link>
         
@@ -143,10 +149,16 @@ export function Header() {
                     href="/"
                     className="flex items-center gap-2 text-lg font-semibold"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="h-8 w-8 text-primary">
-                      <path fill="currentColor" d="M50,5.3c-24.7,0-44.7,20-44.7,44.7s20,44.7,44.7,44.7s44.7-20,44.7-44.7S74.7,5.3,50,5.3z M71.2,50 c0,11.7-9.5,21.2-21.2,21.2S28.8,61.7,28.8,50S38.3,28.8,50,28.8S71.2,38.3,71.2,50z"/>
-                      <path fill="var(--background)" d="M50,14.7c-19.5,0-35.3,15.8-35.3,35.3s15.8,35.3,35.3,35.3s35.3-15.8,35.3-35.3S69.5,14.7,50,14.7z M50,71.2 C38.3,71.2,28.8,61.7,28.8,50S38.3,28.8,50,28.8S71.2,38.3,71.2,50S61.7,71.2,50,71.2z"/>
-                      <text x="50" y="60" fontFamily="'Poppins', sans-serif" fontSize="30" fill="currentColor" textAnchor="middle" fontWeight="bold">B</text>
+                    <svg viewBox="0 0 200 120" className="h-12 w-20 text-primary">
+                        <g transform="translate(10, 0)">
+                            <path d="M40 20 L40 10 C40 0 60 0 60 10 L60 20" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M70 20 L70 10 C70 0 90 0 90 10 L90 20" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M20,110 C5,110 0,100 0,85 C0,70 10,65 20,65 C30,65 40,70 40,85 C40,100 35,110 20,110 Z" fill="#E57373"/>
+                            <path d="M20,68 C35,68 38,75 38,85 C38,95 33,107 20,107 C7,107 2,95 2,85 C2,75 5,68 20,68 Z" fill="#BDBDBD"/>
+                            <path d="M20 68 L20 78" stroke="#9E9E9E" stroke-width="2"/>
+                            <path d="M0 85 L-10 80 M-5 90 L-15 85 M0 95 L-10 90" stroke="#00695C" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M30 20 H100 L110 100 H20 L30 20 Z" fill="#009688"/>
+                        </g>
                     </svg>
                     <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
                   </Link>
