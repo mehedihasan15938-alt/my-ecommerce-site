@@ -10,6 +10,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { products, categories } from "@/lib/mock-data";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Image from "next/image";
+import { ThemeToggle } from "../theme-toggle";
 
 
 export function Header() {
@@ -105,6 +106,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
            <div className="hidden md:flex items-center gap-2">
+                <ThemeToggle />
                 <Button variant="ghost" className="flex-col h-auto p-1" asChild>
                     <Link href="/profile">
                     <User className="h-6 w-6" />
@@ -131,7 +133,7 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left">
-               <SheetTitle className="sr-only">Menu</SheetTitle>
+                <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">
                     Site navigation links
                 </SheetDescription>
