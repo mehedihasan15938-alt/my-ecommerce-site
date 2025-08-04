@@ -95,6 +95,24 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Banner Section */}
+        <section className="py-8">
+            <div className="container mx-auto px-4">
+                <div className="relative rounded-lg overflow-hidden">
+                    <Image src="https://placehold.co/1200x300.png" alt="Promotional Banner" width={1200} height={300} className="w-full" data-ai-hint="special offer" />
+                    <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-center">
+                        <h2 className="text-4xl font-bold text-white mb-4 font-headline">Special Offer!</h2>
+                        <p className="text-lg text-white/90 mb-6 max-w-2xl">
+                            Get up to 50% off on selected items. Don't miss out on our amazing deals.
+                        </p>
+                        <Button size="lg" asChild>
+                            <Link href="/products">Shop Now</Link>
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         {/* New Arrivals */}
         <section className="py-8">
           <div className="container mx-auto px-4">
