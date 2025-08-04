@@ -142,12 +142,6 @@ export function Header() {
         <div className="flex items-center gap-2">
            <div className="flex items-center gap-2">
                 <ThemeToggle />
-                <Button variant="ghost" className="flex-col h-auto p-1" asChild>
-                    <Link href="/profile">
-                    <User className="h-6 w-6" />
-                    <span className="text-xs hidden md:block">Account</span>
-                    </Link>
-                </Button>
                 <Button variant="ghost" className="flex-col h-auto p-1">
                     <Heart className="h-6 w-6" />
                     <span className="text-xs hidden md:block">Wishlist</span>
@@ -156,6 +150,12 @@ export function Header() {
                     <Link href="/checkout">
                     <ShoppingCart className="h-6 w-6" />
                     <span className="text-xs hidden md:block">Cart</span>
+                    </Link>
+                </Button>
+                 <Button variant="ghost" className="flex-col h-auto p-1" asChild>
+                    <Link href="/profile">
+                    <User className="h-6 w-6" />
+                    <span className="text-xs hidden md:block">Account</span>
                     </Link>
                 </Button>
            </div>
