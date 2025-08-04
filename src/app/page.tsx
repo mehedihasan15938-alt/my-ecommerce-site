@@ -10,11 +10,7 @@ import { Footer } from '@/components/layout/Footer';
 import { products } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
 
-export default function Home() {
-  const featuredProducts = products.slice(0, 5);
-  const newArrivals = products.slice(5, 10);
-
-  const ProductCard = ({ product }: { product: typeof products[0] }) => (
+const ProductCard = ({ product }: { product: typeof products[0] }) => (
     <Card className="w-full max-w-sm overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col border-0 rounded-none">
       <CardHeader className="p-0">
         <Link href={`/products/${product.id}`} className="block">
@@ -53,6 +49,10 @@ export default function Home() {
       </CardContent>
     </Card>
   );
+
+export default function Home() {
+  const featuredProducts = products.slice(0, 5);
+  const newArrivals = products.slice(5, 10);
 
   return (
     <div className="flex flex-col min-h-screen">
