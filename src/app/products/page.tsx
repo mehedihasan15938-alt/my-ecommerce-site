@@ -50,11 +50,11 @@ const ProductCard = ({ product, view }: { product: typeof products[0], view: 'gr
         <div>
           {product.discountedPrice ? (
             <>
-              <p className="text-xl font-bold text-primary">${product.discountedPrice.toFixed(2)}</p>
-              <p className="text-sm text-muted-foreground line-through">${product.price.toFixed(2)}</p>
+              <p className="text-xl font-bold text-primary">৳{product.discountedPrice.toFixed(2)}</p>
+              <p className="text-sm text-muted-foreground line-through">৳{product.price.toFixed(2)}</p>
             </>
           ) : (
-            <p className="text-xl font-bold text-primary">${product.price.toFixed(2)}</p>
+            <p className="text-xl font-bold text-primary">৳{product.price.toFixed(2)}</p>
           )}
         </div>
         <Button asChild size="sm">
@@ -150,8 +150,8 @@ export default function ProductsPage() {
                 onValueChange={handlePriceChange}
               />
               <div className="flex justify-between text-sm text-muted-foreground mt-2">
-                <span>${filters.price[0]}</span>
-                <span>${filters.price[1]}</span>
+                <span>৳{filters.price[0]}</span>
+                <span>৳{filters.price[1]}</span>
               </div>
             </div>
             

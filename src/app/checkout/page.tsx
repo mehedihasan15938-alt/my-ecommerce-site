@@ -157,11 +157,11 @@ export default function CheckoutPage() {
                             <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="space-y-2">
                               <FormItem className="flex items-center space-x-3 space-y-0">
                                 <FormControl><RadioGroupItem value="standard" /></FormControl>
-                                <FormLabel className="font-normal">Standard Delivery ($5.00)</FormLabel>
+                                <FormLabel className="font-normal">Standard Delivery (৳50)</FormLabel>
                               </FormItem>
                               <FormItem className="flex items-center space-x-3 space-y-0">
                                 <FormControl><RadioGroupItem value="express" /></FormControl>
-                                <FormLabel className="font-normal">Express Delivery ($15.00)</FormLabel>
+                                <FormLabel className="font-normal">Express Delivery (৳150)</FormLabel>
                               </FormItem>
                             </RadioGroup>
                           </FormControl>
@@ -218,10 +218,10 @@ export default function CheckoutPage() {
                           <Image src={item.images[0]} alt={item.name} width={64} height={64} className="rounded-md" />
                           <div>
                             <p className="font-medium">{item.name}</p>
-                            <p className="text-sm text-muted-foreground">$ {item.discountedPrice || item.price}</p>
+                            <p className="text-sm text-muted-foreground">৳ {item.discountedPrice || item.price}</p>
                           </div>
                         </div>
-                        <p className="font-medium">$ {(item.discountedPrice || item.price).toFixed(2)}</p>
+                        <p className="font-medium">৳ {(item.discountedPrice || item.price).toFixed(2)}</p>
                       </div>
                     ))}
                   </div>
@@ -229,17 +229,17 @@ export default function CheckoutPage() {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Subtotal</span>
-                      <span>${subtotal.toFixed(2)}</span>
+                      <span>৳{subtotal.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Shipping</span>
-                      <span>${shippingCost.toFixed(2)}</span>
+                      <span>৳{shippingCost.toFixed(2)}</span>
                     </div>
                   </div>
                   <Separator className="my-4" />
                   <div className="flex justify-between font-bold text-lg">
                     <span>Total</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span>৳{total.toFixed(2)}</span>
                   </div>
                   <Button type="submit" size="lg" className="w-full mt-6">Place Order</Button>
                 </CardContent>

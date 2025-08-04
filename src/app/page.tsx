@@ -37,11 +37,11 @@ export default function Home() {
          <div className="flex items-center mt-2">
           {product.discountedPrice ? (
             <>
-              <p className="text-lg font-bold text-primary">${product.discountedPrice.toFixed(2)}</p>
-              <p className="text-sm text-muted-foreground line-through ml-2">${product.price.toFixed(2)}</p>
+              <p className="text-lg font-bold text-primary">৳{product.discountedPrice.toFixed(2)}</p>
+              <p className="text-sm text-muted-foreground line-through ml-2">৳{product.price.toFixed(2)}</p>
             </>
           ) : (
-            <p className="text-lg font-bold text-primary">${product.price.toFixed(2)}</p>
+            <p className="text-lg font-bold text-primary">৳{product.price.toFixed(2)}</p>
           )}
         </div>
         <div className="flex items-center mt-1">

@@ -5,7 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 const faqs = [
   {
     question: "What are your shipping options?",
-    answer: "We offer standard, express, and overnight shipping. Standard shipping takes 5-7 business days, express takes 2-3 business days, and overnight arrives the next business day. Shipping costs vary based on the option selected and your location."
+    answer: "We offer standard and express shipping. Standard shipping takes 5-7 business days and express takes 2-3 business days. Shipping costs vary based on the option selected and your location."
   },
   {
     question: "What is your return policy?",
@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     question: "Do you offer international shipping?",
-    answer: "Yes, we ship to over 100 countries worldwide. International shipping times and costs vary depending on the destination. Please note that customs fees and import duties may apply and are the responsibility of the customer."
+    answer: "Currently, we only ship within Bangladesh. We are working on expanding our shipping to other countries in the future."
   },
   {
     question: "How do I use a discount code?",
@@ -25,7 +25,7 @@ const faqs = [
   },
     {
     question: "What payment methods do you accept?",
-    answer: "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and Barakha Shop Ltd gift cards. All transactions are secure and encrypted."
+    answer: "We accept all major credit cards (Visa, MasterCard, American Express) through SSLCommerz, mobile banking (bKash, Nagad), and Cash on Delivery. All transactions are secure and encrypted."
   }
 ];
 

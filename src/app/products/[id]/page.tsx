@@ -47,11 +47,11 @@ const ProductCard = ({ product }: { product: typeof allProducts[0] }) => (
         <div>
           {product.discountedPrice ? (
             <>
-              <p className="text-lg font-bold text-primary">${product.discountedPrice.toFixed(2)}</p>
-              <p className="text-sm text-muted-foreground line-through">${product.price.toFixed(2)}</p>
+              <p className="text-lg font-bold text-primary">৳{product.discountedPrice.toFixed(2)}</p>
+              <p className="text-sm text-muted-foreground line-through">৳{product.price.toFixed(2)}</p>
             </>
           ) : (
-            <p className="text-lg font-bold text-primary">${product.price.toFixed(2)}</p>
+            <p className="text-lg font-bold text-primary">৳{product.price.toFixed(2)}</p>
           )}
         </div>
         <Button asChild size="sm">
@@ -168,11 +168,11 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
               <div className="my-4">
                 {product.discountedPrice ? (
                   <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-bold text-primary">${product.discountedPrice.toFixed(2)}</span>
-                    <span className="text-xl text-muted-foreground line-through">${product.price.toFixed(2)}</span>
+                    <span className="text-4xl font-bold text-primary">৳{product.discountedPrice.toFixed(2)}</span>
+                    <span className="text-xl text-muted-foreground line-through">৳{product.price.toFixed(2)}</span>
                   </div>
                 ) : (
-                  <span className="text-4xl font-bold text-primary">${product.price.toFixed(2)}</span>
+                  <span className="text-4xl font-bold text-primary">৳{product.price.toFixed(2)}</span>
                 )}
               </div>
               <p className="text-muted-foreground mb-4">{product.description}</p>
