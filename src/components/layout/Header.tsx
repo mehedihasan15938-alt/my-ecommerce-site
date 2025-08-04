@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/s
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Search, ShoppingCart, User, Menu, Heart, LogOut } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Heart, LogOut, Shield } from "lucide-react";
 import React, { useState, useEffect, useRef } from 'react';
 import { products } from "@/lib/mock-data";
 import Image from "next/image";
@@ -184,6 +184,9 @@ export function Header() {
                       <>
                         <DropdownMenuItem asChild>
                           <Link href="/profile">Profile</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/admin"><Shield className="mr-2 h-4 w-4" />Admin</Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={handleLogout}>
