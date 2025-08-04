@@ -1,4 +1,5 @@
 
+
 export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games", "Health & Wellness", "Automotive", "Jewelry", "Music", "Industrial & Scientific", "Movies & TV", "Pet Supplies", "Garden & Outdoor", "Baby", "Handmade", "Office Products", "Software", "Video Games", "Arts, Crafts & Sewing", "Luggage & Travel Gear", "Collectibles & Fine Art", "Gift Cards"];
 export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride", "GenericBrandA", "GenericBrandB", "GenericBrandC"];
 
@@ -205,6 +206,6 @@ export const products = [
       size: 'N/A',
       description: `This is a detailed description for product ${productId}. It highlights the key features and benefits of this amazing item.`,
       reviews: [],
-    }
+    };
   })
 ];
