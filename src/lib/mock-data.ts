@@ -2,6 +2,11 @@
 export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries"];
 export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride", "GenericBrandA", "GenericBrandB", "GenericBrandC"];
 
+const pseudoRandom = (seed: number) => {
+    let x = Math.sin(seed) * 10000;
+    return x - Math.floor(x);
+};
+
 export const products = [
   {
     id: 'prod_1',
@@ -178,10 +183,14 @@ export const products = [
   },
   ...Array.from({ length: 4988 }, (_, i) => {
     const productId = 13 + i;
-    const category = categories[Math.floor(Math.random() * categories.length)];
-    const brand = brands[Math.floor(Math.random() * brands.length)];
-    const price = Math.random() * 50000;
-    const hasDiscount = Math.random() > 0.5;
+    const seed = productId;
+    
+    const category = categories[Math.floor(pseudoRandom(seed * 10) * categories.length)];
+    const brand = brands[Math.floor(pseudoRandom(seed * 20) * brands.length)];
+    const price = pseudoRandom(seed * 30) * 49900 + 100;
+    const hasDiscount = pseudoRandom(seed * 40) > 0.5;
+    const rating = pseudoRandom(seed * 50) * 4 + 1;
+    const stock = Math.floor(pseudoRandom(seed * 60) * 200);
 
     return {
       id: `prod_${productId}`,
@@ -189,8 +198,8 @@ export const products = [
       price: parseFloat(price.toFixed(2)),
       discountedPrice: hasDiscount ? parseFloat((price * 0.8).toFixed(2)) : null,
       images: ['https://placehold.co/600x600.png'],
-      rating: parseFloat((Math.random() * 4 + 1).toFixed(1)),
-      stock: Math.floor(Math.random() * 200),
+      rating: parseFloat(rating.toFixed(1)),
+      stock: stock,
       category: category,
       brand: brand,
       size: 'N/A',
