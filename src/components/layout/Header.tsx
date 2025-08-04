@@ -86,7 +86,7 @@ export function Header() {
                 {suggestions.length > 0 ? (
                   <div className="space-y-2">
                     {suggestions.map(product => (
-                      <Link href={`/products/${product.id}`} key={product.id} className="block p-2 hover:bg-accent rounded-md" onClick={() => setPopoverOpen(false)}>
+                      <Link href={`/products/${product.id}`} key={product.id} className="block p-2 hover:bg-accent rounded-md" onClick={() => {setPopoverOpen(false); setSearchQuery('');}}>
                         <p className="font-medium text-sm">{product.name}</p>
                         <p className="text-xs text-muted-foreground">{product.category}</p>
                       </Link>
@@ -124,8 +124,19 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="left">
               <nav className="grid gap-6 text-lg font-medium mt-8">
+                 <Link
+                    href="/"
+                    className="flex items-center gap-2 text-lg font-semibold"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="h-8 w-8 text-primary">
+                      <path fill="currentColor" d="M50,5.3c-24.7,0-44.7,20-44.7,44.7s20,44.7,44.7,44.7s44.7-20,44.7-44.7S74.7,5.3,50,5.3z M71.2,50 c0,11.7-9.5,21.2-21.2,21.2S28.8,61.7,28.8,50S38.3,28.8,50,28.8S71.2,38.3,71.2,50z"/>
+                      <path fill="var(--background)" d="M50,14.7c-19.5,0-35.3,15.8-35.3,35.3s15.8,35.3,35.3,35.3s35.3-15.8,35.3-35.3S69.5,14.7,50,14.7z M50,71.2 C38.3,71.2,28.8,61.7,28.8,50S38.3,28.8,50,28.8S71.2,38.3,71.2,50S61.7,71.2,50,71.2z"/>
+                      <text x="50" y="60" fontFamily="'Poppins', sans-serif" fontSize="30" fill="currentColor" textAnchor="middle" fontWeight="bold">B</text>
+                    </svg>
+                    <span className="font-bold text-xl font-headline">Barakha Shop</span>
+                  </Link>
                 {navLinks.map((link) => (
-                  <Link key={link.href} href={link.href} className="text-foreground/80 transition-colors hover:text-foreground">
+                  <Link key={link.href} href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">
                     {link.label}
                   </Link>
                 ))}
