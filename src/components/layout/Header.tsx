@@ -54,9 +54,44 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2">
-            <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
-          <span className="font-bold text-2xl font-headline text-primary">Barakha Shop Ltd</span>
+        <div className="flex items-center gap-2">
+            <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="lg:hidden">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Toggle menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+                <SheetTitle className="sr-only">Menu</SheetTitle>
+                <SheetDescription className="sr-only">
+                    Site navigation links
+                </SheetDescription>
+              <nav className="grid gap-6 text-lg font-medium mt-8">
+                 <Link
+                    href="/"
+                    className="flex items-center gap-2 text-lg font-semibold"
+                  >
+                    <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
+                    <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
+                  </Link>
+                {navLinks.map((link) => (
+                  <Link key={link.href} href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+            <Link href="/" className="hidden lg:flex items-center gap-2">
+                <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
+            <span className="font-bold text-2xl font-headline text-primary">Barakha Shop Ltd</span>
+            </Link>
+        </div>
+        
+        <Link href="/" className="lg:hidden flex items-center gap-2">
+            <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={70} height={42} data-ai-hint="logo"/>
+            <span className="font-bold text-xl font-headline text-primary">Barakha Shop Ltd</span>
         </Link>
         
         <div className="hidden lg:flex flex-grow max-w-xl mx-8" ref={searchRef}>
@@ -105,54 +140,25 @@ export function Header() {
 
 
         <div className="flex items-center gap-2">
-           <div className="hidden md:flex items-center gap-2">
+           <div className="flex items-center gap-2">
                 <ThemeToggle />
                 <Button variant="ghost" className="flex-col h-auto p-1" asChild>
                     <Link href="/profile">
                     <User className="h-6 w-6" />
-                    <span className="text-xs">Account</span>
+                    <span className="text-xs hidden md:block">Account</span>
                     </Link>
                 </Button>
                 <Button variant="ghost" className="flex-col h-auto p-1">
                     <Heart className="h-6 w-6" />
-                    <span className="text-xs">Wishlist</span>
+                    <span className="text-xs hidden md:block">Wishlist</span>
                 </Button>
                 <Button variant="ghost" className="flex-col h-auto p-1" asChild>
                     <Link href="/checkout">
                     <ShoppingCart className="h-6 w-6" />
-                    <span className="text-xs">Cart</span>
+                    <span className="text-xs hidden md:block">Cart</span>
                     </Link>
                 </Button>
            </div>
-          
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left">
-                <SheetTitle className="sr-only">Menu</SheetTitle>
-                <SheetDescription className="sr-only">
-                    Site navigation links
-                </SheetDescription>
-              <nav className="grid gap-6 text-lg font-medium mt-8">
-                 <Link
-                    href="/"
-                    className="flex items-center gap-2 text-lg font-semibold"
-                  >
-                    <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
-                    <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
-                  </Link>
-                {navLinks.map((link) => (
-                  <Link key={link.href} href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
         </div>
       </div>
        <nav className="hidden lg:flex items-center justify-center gap-6 text-sm font-medium bg-primary text-primary-foreground py-2">
