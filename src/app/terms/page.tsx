@@ -1,8 +1,17 @@
+"use client";
+
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState, useEffect } from 'react';
 
 export default function TermsPage() {
+  const [renderedDate, setRenderedDate] = useState('');
+
+  useEffect(() => {
+    setRenderedDate(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -10,7 +19,7 @@ export default function TermsPage() {
         <Card className="max-w-4xl mx-auto">
           <CardHeader>
             <CardTitle className="text-4xl font-bold font-headline text-primary text-center">Terms of Service</CardTitle>
-            <p className="text-center text-muted-foreground">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p className="text-center text-muted-foreground">Last updated: {renderedDate}</p>
           </CardHeader>
           <CardContent className="prose prose-lg max-w-none text-muted-foreground">
             <p>
