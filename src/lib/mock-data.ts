@@ -1,180 +1,46 @@
 
+export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games", "Automotive", "Jewelry"];
+export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride", "AutoGear", "GlamourGems"];
 
-export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games"];
-export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride"];
-
-export const products = [
-  {
-    id: 'prod_1',
-    name: 'Modern Wireless Headphones',
-    price: 120.00,
-    discountedPrice: 99.99,
-    images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-    rating: 4.5,
-    stock: 25,
-    category: 'Electronics',
-    brand: 'SoundWave',
-    size: 'N/A',
-    description: 'Experience immersive sound with these sleek, modern wireless headphones. Featuring noise-cancellation and a 20-hour battery life.',
-    reviews: [
-      { id: 1, author: 'Jane Doe', rating: 5, comment: 'Amazing sound quality and very comfortable!' },
-      { id: 2, author: 'John Smith', rating: 4, comment: 'Good headphones, but the bass could be stronger.' },
-    ],
-  },
-  {
-    id: 'prod_2',
-    name: 'Classic Cotton T-Shirt',
-    price: 25.00,
-    discountedPrice: null,
-    images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-    rating: 4.8,
-    stock: 150,
-    category: 'Apparel',
-    brand: 'UrbanWear',
-    size: 'M',
-    description: 'A timeless classic. This 100% cotton t-shirt is soft, durable, and perfect for any occasion. Available in various colors.',
-    reviews: [
-        { id: 1, author: 'Emily R.', rating: 5, comment: 'Super soft and fits perfectly. I bought three colors!' },
-    ],
-  },
-  {
-    id: 'prod_3',
-    name: 'Ergonomic Office Chair',
-    price: 350.00,
-    discountedPrice: 299.50,
-    images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-    rating: 4.7,
-    stock: 15,
-    category: 'Home Goods',
-    brand: 'ComfortZone',
-    size: 'N/A',
-    description: 'Improve your posture and work in comfort with this ergonomic office chair. Fully adjustable to fit your needs.',
-    reviews: [],
-  },
-  {
-    id: 'prod_4',
-    name: 'The Alchemist',
-    price: 15.99,
-    discountedPrice: null,
-    images: ['https://placehold.co/600x600.png'],
-    rating: 4.9,
-    stock: 200,
-    category: 'Books',
-    brand: 'HarperOne',
-    size: 'Paperback',
-    description: "Paulo Coelho's enchanting novel has inspired a devoted following around the world.",
-    reviews: [],
-  },
-  {
-    id: 'prod_5',
-    name: 'Organic Green Tea',
-    price: 12.50,
-    discountedPrice: null,
-    images: ['https://placehold.co/600x600.png'],
-    rating: 4.6,
-    stock: 80,
-    category: 'Groceries',
-    brand: 'PureLeaf',
-    size: '50 bags',
-    description: 'A refreshing and healthy organic green tea, packed with antioxidants.',
-    reviews: [],
-  },
-  {
-    id: 'prod_6',
-    name: 'Smart Fitness Tracker',
-    price: 89.99,
-    discountedPrice: 79.99,
-    images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-    rating: 4.4,
-    stock: 40,
-    category: 'Electronics',
-    brand: 'FitLife',
-    size: 'N/A',
-    description: 'Track your steps, heart rate, and sleep patterns with this sleek and water-resistant fitness tracker.',
-    reviews: [],
-  },
-  {
-    id: 'prod_7',
-    name: 'Denim Jeans',
-    price: 75.00,
-    discountedPrice: null,
-    images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-    rating: 4.3,
-    stock: 70,
-    category: 'Apparel',
-    brand: 'UrbanWear',
-    size: '32/32',
-    description: 'High-quality denim jeans with a modern slim fit. Built to last and designed for comfort.',
-    reviews: [],
-  },
-  {
-    id: 'prod_8',
-    name: 'Scented Soy Candle',
-    price: 22.00,
-    discountedPrice: null,
-    images: ['https://placehold.co/600x600.png'],
-    rating: 4.9,
-    stock: 90,
-    category: 'Home Goods',
-    brand: 'Aroma Co.',
-    size: '8 oz',
-    description: 'Create a relaxing ambiance with this lavender and vanilla scented soy candle. Hand-poured and long-lasting.',
-    reviews: [],
-  },
-  {
-    id: 'prod_9',
-    name: 'Professional Chef\'s Knife',
-    price: 150.00,
-    discountedPrice: 125.00,
-    images: ['https://placehold.co/600x600.png'],
-    rating: 4.9,
-    stock: 30,
-    category: 'Home Goods',
-    brand: 'KitchenPro',
-    size: '8 inch',
-    description: "A high-carbon stainless steel chef's knife for precision cutting. The perfect tool for any home cook or professional chef.",
-    reviews: [],
-  },
-  {
-    id: 'prod_10',
-    name: 'Leather Messenger Bag',
-    price: 180.00,
-    discountedPrice: null,
-    images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-    rating: 4.7,
-    stock: 22,
-    category: 'Apparel',
-    brand: 'Dapper',
-    size: 'N/A',
-    description: 'A stylish and durable full-grain leather messenger bag, perfect for work or travel.',
-    reviews: [],
-  },
-  {
-    id: 'prod_11',
-    name: 'Portable Bluetooth Speaker',
-    price: 65.00,
-    discountedPrice: 49.99,
-    images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-    rating: 4.6,
-    stock: 55,
-    category: 'Electronics',
-    brand: 'SoundWave',
-    size: 'N/A',
-    description: 'Compact, waterproof, and powerful. Take your music anywhere with this portable Bluetooth speaker.',
-    reviews: [],
-  },
-  {
-    id: 'prod_12',
-    name: 'Running Shoes',
-    price: 110.00,
-    discountedPrice: null,
-    images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-    rating: 4.8,
-    stock: 65,
-    category: 'Apparel',
-    brand: 'QuickStride',
-    size: '10',
-    description: 'Lightweight and responsive running shoes designed for maximum comfort and performance.',
-    reviews: [],
-  }
+const productTemplates = [
+    { name: '{category} Gadget', description: 'A high-quality {category} gadget for your everyday needs.' },
+    { name: 'Stylish {category} Accessory', description: 'Enhance your style with this {category} accessory.' },
+    { name: 'Durable {brand} Product', description: 'A durable product from {brand} that you can rely on.' },
+    { name: 'Premium {brand} {category}', description: 'Experience luxury with the premium {brand} {category}.' },
+    { name: 'Essential {category} Item', description: 'An essential item for your {category} collection.' },
+    { name: 'Affordable {brand} Solution', description: 'An affordable solution from {brand} without compromising quality.' },
 ];
+
+const generateProducts = (count: number) => {
+    const generatedProducts = [];
+    for (let i = 1; i <= count; i++) {
+        const category = categories[i % categories.length];
+        const brand = brands[i % brands.length];
+        const template = productTemplates[i % productTemplates.length];
+        
+        const name = template.name.replace('{category}', category).replace('{brand}', brand);
+        const description = template.description.replace('{category}', category).replace('{brand}', brand);
+        const price = parseFloat((Math.random() * (1000 - 10) + 10).toFixed(2)) * (i % 50 + 1);
+        const hasDiscount = Math.random() > 0.5;
+
+        generatedProducts.push({
+            id: `prod_${i}`,
+            name: name,
+            price: parseFloat(price.toFixed(2)),
+            discountedPrice: hasDiscount ? parseFloat((price * 0.8).toFixed(2)) : null,
+            images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
+            rating: parseFloat((Math.random() * (5 - 3) + 3).toFixed(1)),
+            stock: Math.floor(Math.random() * 200),
+            category: category,
+            brand: brand,
+            size: 'N/A',
+            description: description,
+            reviews: [
+                { id: 1, author: 'User ' + i, rating: 5, comment: 'Great product, highly recommend!' },
+            ],
+        });
+    }
+    return generatedProducts;
+};
+
+export const products = generateProducts(5000);

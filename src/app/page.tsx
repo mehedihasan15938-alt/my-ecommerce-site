@@ -1,9 +1,8 @@
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -11,7 +10,7 @@ import { products } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
 
 const ProductCard = ({ product }: { product: typeof products[0] }) => (
-    <Card className="w-full max-w-sm overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col border-0 rounded-none">
+    <Card className="w-full max-w-sm overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col border-0 rounded-none h-full">
       <CardHeader className="p-0">
         <Link href={`/products/${product.id}`} className="block">
           <Image
@@ -51,8 +50,8 @@ const ProductCard = ({ product }: { product: typeof products[0] }) => (
   );
 
 export default function Home() {
-  const featuredProducts = products.slice(0, 5);
-  const newArrivals = products.slice(5, 10);
+  const featuredProducts = products.slice(0, 10);
+  const newArrivals = products.slice(10, 20);
 
   return (
     <div className="flex flex-col min-h-screen">

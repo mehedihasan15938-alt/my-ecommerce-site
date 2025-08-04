@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -65,9 +66,11 @@ const ProductCard = ({ product, view }: { product: typeof products[0], view: 'gr
   </Card>
 );
 
+const MAX_PRICE = 100000;
+
 export default function ProductsPage() {
   const [filters, setFilters] = useState({
-    price: [0, 50000],
+    price: [0, MAX_PRICE],
     categories: [] as string[],
     brands: [] as string[],
     rating: 0,
@@ -130,6 +133,15 @@ export default function ProductsPage() {
 
     return result;
   }, [filters, sort]);
+  
+  const clearFilters = () => {
+    setFilters({
+      price: [0, MAX_PRICE],
+      categories: [],
+      brands: [],
+      rating: 0,
+    });
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -144,8 +156,8 @@ export default function ProductsPage() {
             <div className="py-4">
               <h4 className="font-semibold mb-2">Price Range</h4>
               <Slider
-                defaultValue={[0, 50000]}
-                max={50000}
+                value={filters.price}
+                max={MAX_PRICE}
                 step={100}
                 onValueChange={handlePriceChange}
               />
@@ -158,10 +170,10 @@ export default function ProductsPage() {
             <Separator />
             <div className="py-4">
               <h4 className="font-semibold mb-2">Categories</h4>
-              <div className="space-y-2">
+              <div className="space-y-2 max-h-60 overflow-y-auto">
                 {categories.map(cat => (
                   <div key={cat} className="flex items-center space-x-2">
-                    <Checkbox id={cat} onCheckedChange={() => handleCategoryChange(cat)} />
+                    <Checkbox id={cat} onCheckedChange={() => handleCategoryChange(cat)} checked={filters.categories.includes(cat)} />
                     <Label htmlFor={cat}>{cat}</Label>
                   </div>
                 ))}
@@ -171,10 +183,10 @@ export default function ProductsPage() {
             <Separator />
             <div className="py-4">
               <h4 className="font-semibold mb-2">Brands</h4>
-              <div className="space-y-2">
+              <div className="space-y-2 max-h-60 overflow-y-auto">
                 {brands.map(brand => (
                   <div key={brand} className="flex items-center space-x-2">
-                    <Checkbox id={brand} onCheckedChange={() => handleBrandChange(brand)} />
+                    <Checkbox id={brand} onCheckedChange={() => handleBrandChange(brand)} checked={filters.brands.includes(brand)} />
                     <Label htmlFor={brand}>{brand}</Label>
                   </div>
                 ))}
@@ -193,7 +205,7 @@ export default function ProductsPage() {
                </div>
             </div>
 
-            <Button className="w-full mt-4" variant="outline" onClick={() => setFilters({ price: [0, 50000], categories: [], brands: [], rating: 0 })}>
+            <Button className="w-full mt-4" variant="outline" onClick={clearFilters}>
               Clear Filters
             </Button>
           </aside>
@@ -225,9 +237,13 @@ export default function ProductsPage() {
               </div>
             </div>
             <div className={`gap-8 ${view === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3' : 'flex flex-col'}`}>
-              {filteredAndSortedProducts.map(product => (
-                <ProductCard key={product.id} product={product} view={view} />
-              ))}
+              {filteredAndSortedProducts.length > 0 ? (
+                filteredAndSortedProducts.map(product => (
+                  <ProductCard key={product.id} product={product} view={view} />
+                ))
+              ) : (
+                <p className="text-muted-foreground col-span-full text-center">No products match your filters.</p>
+              )}
             </div>
           </main>
         </div>
