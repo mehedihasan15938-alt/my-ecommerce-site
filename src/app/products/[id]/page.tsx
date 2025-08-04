@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -14,7 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Star, Heart, ShoppingCart } from 'lucide-react';
-import { getProductRecommendations, ProductRecommendationsOutput } from '@/ai/flows/product-recommendations';
+import { getProductRecommendations } from '@/ai/flows/product-recommendations';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Link from 'next/link';
 import { useToast } from "@/hooks/use-toast";
@@ -66,8 +67,13 @@ export default function ProductDetailPage() {
   const params = useParams();
   const productId = typeof params.id === 'string' ? params.id : '';
   const product = allProducts.find(p => p.id === productId);
-  const [mainImage, setMainImage] = useState(product?.images[0] || '');
-  const [reviews, setReviews] = useState<Review[]>(product?.reviews || []);
+
+  if (!product) {
+    notFound();
+  }
+  
+  const [mainImage, setMainImage] = useState(product.images[0]);
+  const [reviews, setReviews] = useState<Review[]>(product.reviews);
   const [newReview, setNewReview] = useState({ author: '', rating: 0, comment: '' });
   const [recommendedProducts, setRecommendedProducts] = useState<typeof allProducts>([]);
   const [loadingRecs, setLoadingRecs] = useState(true);
@@ -80,7 +86,7 @@ export default function ProductDetailPage() {
         try {
           // Mock browsing history for demonstration
           const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
-          const recommendations: ProductRecommendationsOutput = await getProductRecommendations({
+          const recommendations = await getProductRecommendations({
             browsingHistory,
             currentProductId: product.id,
           });
@@ -88,7 +94,7 @@ export default function ProductDetailPage() {
           // In a real app, you'd fetch product details for these IDs.
           // For this mock, we'll just filter existing products.
           // We will also simulate some IDs returned by AI.
-          const simulatedAiRecs = ['prod_2', 'prod_6', 'prod_7', 'prod_11'];
+          const simulatedAiRecs = recommendations.recommendedProductIds.length > 0 ? recommendations.recommendedProductIds : ['prod_2', 'prod_6', 'prod_7', 'prod_11'];
           const recProducts = allProducts.filter(p => simulatedAiRecs.includes(p.id) && p.id !== product.id);
           setRecommendedProducts(recProducts);
         } catch (error) {
@@ -104,17 +110,6 @@ export default function ProductDetailPage() {
       fetchRecommendations();
     }
   }, [product]);
-
-  if (!product) {
-    // Let's return a loading state or notFound() if called during render
-    useEffect(() => {
-        if(!product) {
-            notFound();
-        }
-    }, [product]);
-
-    return <div>Loading...</div>; // Or some loading spinner
-  }
   
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -295,3 +290,5 @@ export default function ProductDetailPage() {
     </div>
   );
 }
+
+    
