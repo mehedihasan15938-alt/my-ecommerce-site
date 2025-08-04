@@ -67,43 +67,51 @@ export default function ProductDetailPage() {
   const params = useParams();
   const productId = typeof params.id === 'string' ? params.id : '';
   const product = allProducts.find(p => p.id === productId);
-
-  if (!product) {
-    notFound();
-  }
   
   const { toast } = useToast();
-  const [mainImage, setMainImage] = useState(product.images[0]);
-  const [reviews, setReviews] = useState<Review[]>(product.reviews);
+  
+  const [mainImage, setMainImage] = useState(product?.images[0] || '');
+  const [reviews, setReviews] = useState<Review[]>(product?.reviews || []);
   const [newReview, setNewReview] = useState({ author: '', rating: 0, comment: '' });
   const [recommendedProducts, setRecommendedProducts] = useState<Product[]>([]);
   const [loadingRecs, setLoadingRecs] = useState(true);
 
   useEffect(() => {
-    const fetchRecommendations = async () => {
-    setLoadingRecs(true);
-    try {
-        // Mock browsing history for demonstration
-        const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
-        const recommendations = await getProductRecommendations({
-        browsingHistory,
-        currentProductId: product.id,
-        });
-        
-        const recProducts = allProducts.filter(p => recommendations.recommendedProductIds.includes(p.id) && p.id !== product.id);
-        setRecommendedProducts(recProducts);
-    } catch (error) {
-        console.error("Failed to get product recommendations:", error);
-        // Fallback to simple category-based recommendations if AI fails
-        const fallbackRecs = allProducts.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
-        setRecommendedProducts(fallbackRecs);
-    } finally {
-        setLoadingRecs(false);
+    if (!product) {
+      notFound();
+      return;
     }
+
+    const fetchRecommendations = async () => {
+      setLoadingRecs(true);
+      try {
+          // Mock browsing history for demonstration
+          const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
+          const recommendations = await getProductRecommendations({
+          browsingHistory,
+          currentProductId: product.id,
+          });
+          
+          const recProducts = allProducts.filter(p => recommendations.recommendedProductIds.includes(p.id) && p.id !== product.id);
+          setRecommendedProducts(recProducts);
+      } catch (error) {
+          console.error("Failed to get product recommendations:", error);
+          setRecommendedProducts([]); // Set to empty if AI fails
+      } finally {
+          setLoadingRecs(false);
+      }
     };
 
     fetchRecommendations();
+    setMainImage(product.images[0]);
+    setReviews(product.reviews);
+
   }, [product]);
+
+  if (!product) {
+    // notFound() is called inside useEffect, so we can return null here to prevent rendering.
+    return null;
+  }
 
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
