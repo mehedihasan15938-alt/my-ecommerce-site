@@ -10,7 +10,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { products } from "@/lib/mock-data";
 import Image from "next/image";
 import { ThemeToggle } from "../theme-toggle";
-
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -137,12 +137,26 @@ export function Header() {
                     <span className="text-xs hidden md:block">Cart</span>
                     </Link>
                 </Button>
-                 <Button variant="ghost" className="flex-col h-auto p-1" asChild>
-                    <Link href="/profile">
-                    <User className="h-6 w-6" />
-                    <span className="text-xs hidden md:block">Account</span>
-                    </Link>
-                </Button>
+                 <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="flex-col h-auto p-1">
+                      <User className="h-6 w-6" />
+                      <span className="text-xs hidden md:block">Account</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem asChild>
+                      <Link href="/profile">Profile</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link href="/login">Login</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/signup">Sign Up</Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
            </div>
         </div>
       </div>
