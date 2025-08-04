@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Barakha Shop',
+  title: 'Barakha Shop Ltd',
   description: 'Your one-stop shop for everything you need.',
 };
 

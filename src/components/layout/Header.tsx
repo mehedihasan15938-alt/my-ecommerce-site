@@ -56,7 +56,7 @@ export function Header() {
             <path fill="var(--background)" d="M50,14.7c-19.5,0-35.3,15.8-35.3,35.3s15.8,35.3,35.3,35.3s35.3-15.8,35.3-35.3S69.5,14.7,50,14.7z M50,71.2 C38.3,71.2,28.8,61.7,28.8,50S38.3,28.8,50,28.8S71.2,38.3,71.2,50S61.7,71.2,50,71.2z"/>
             <text x="50" y="60" fontFamily="'Poppins', sans-serif" fontSize="30" fill="currentColor" textAnchor="middle" fontWeight="bold">B</text>
           </svg>
-          <span className="font-bold text-xl font-headline">Barakha Shop</span>
+          <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
@@ -133,7 +133,7 @@ export function Header() {
                       <path fill="var(--background)" d="M50,14.7c-19.5,0-35.3,15.8-35.3,35.3s15.8,35.3,35.3,35.3s35.3-15.8,35.3-35.3S69.5,14.7,50,14.7z M50,71.2 C38.3,71.2,28.8,61.7,28.8,50S38.3,28.8,50,28.8S71.2,38.3,71.2,50S61.7,71.2,50,71.2z"/>
                       <text x="50" y="60" fontFamily="'Poppins', sans-serif" fontSize="30" fill="currentColor" textAnchor="middle" fontWeight="bold">B</text>
                     </svg>
-                    <span className="font-bold text-xl font-headline">Barakha Shop</span>
+                    <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
                   </Link>
                 {navLinks.map((link) => (
                   <Link key={link.href} href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">

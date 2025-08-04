@@ -10,7 +10,7 @@ export default function AboutPage() {
       <Header />
       <main className="flex-grow container mx-auto px-4 py-12">
         <section className="text-center mb-12">
-          <h1 className="text-5xl font-bold font-headline text-primary mb-4">About Barakha Shop</h1>
+          <h1 className="text-5xl font-bold font-headline text-primary mb-4">About Barakha Shop Ltd</h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Your trusted partner for quality products. We are dedicated to bringing you the best items with an unparalleled shopping experience.
           </p>
@@ -37,7 +37,7 @@ export default function AboutPage() {
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-                Founded in 2024, Barakha Shop started with a simple idea: to make high-quality products accessible to everyone. From a small garage to a thriving online store, our journey has been driven by passion and a commitment to our customers.
+                Founded in 2024, Barakha Shop Ltd started with a simple idea: to make high-quality products accessible to everyone. From a small garage to a thriving online store, our journey has been driven by passion and a commitment to our customers.
               </p>
             </CardContent>
           </Card>

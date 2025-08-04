@@ -9,7 +9,7 @@ export function Footer() {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-lg font-semibold text-foreground mb-4 font-headline">Barakha Shop</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-4 font-headline">Barakha Shop Ltd</h3>
             <p className="text-sm">
               Your one-stop shop for high-quality products. We are committed to providing the best customer experience.
             </p>

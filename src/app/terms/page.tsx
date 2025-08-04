@@ -14,31 +14,31 @@ export default function TermsPage() {
           </CardHeader>
           <CardContent className="prose prose-lg max-w-none text-muted-foreground">
             <p>
-              Welcome to Barakha Shop. These terms and conditions outline the rules and regulations for the use of Barakha Shop's Website, located at barakhashop.com.
+              Welcome to Barakha Shop Ltd. These terms and conditions outline the rules and regulations for the use of Barakha Shop Ltd's Website, located at barakhashop.com.
             </p>
 
             <h3 className="font-headline text-foreground">1. General</h3>
             <p>
-              By accessing this website we assume you accept these terms and conditions. Do not continue to use Barakha Shop if you do not agree to take all of the terms and conditions stated on this page.
+              By accessing this website we assume you accept these terms and conditions. Do not continue to use Barakha Shop Ltd if you do not agree to take all of the terms and conditions stated on this page.
             </p>
 
             <h3 className="font-headline text-foreground">2. License</h3>
             <p>
-              Unless otherwise stated, Barakha Shop and/or its licensors own the intellectual property rights for all material on Barakha Shop. All intellectual property rights are reserved. You may access this from Barakha Shop for your own personal use subjected to restrictions set in these terms and conditions.
+              Unless otherwise stated, Barakha Shop Ltd and/or its licensors own the intellectual property rights for all material on Barakha Shop Ltd. All intellectual property rights are reserved. You may access this from Barakha Shop Ltd for your own personal use subjected to restrictions set in these terms and conditions.
             </p>
             <p>
               You must not:
             </p>
             <ul>
-              <li>Republish material from Barakha Shop</li>
-              <li>Sell, rent or sub-license material from Barakha Shop</li>
-              <li>Reproduce, duplicate or copy material from Barakha Shop</li>
-              <li>Redistribute content from Barakha Shop</li>
+              <li>Republish material from Barakha Shop Ltd</li>
+              <li>Sell, rent or sub-license material from Barakha Shop Ltd</li>
+              <li>Reproduce, duplicate or copy material from Barakha Shop Ltd</li>
+              <li>Redistribute content from Barakha Shop Ltd</li>
             </ul>
 
             <h3 className="font-headline text-foreground">3. User Comments</h3>
             <p>
-              This Agreement shall begin on the date hereof. Parts of this website offer an opportunity for users to post and exchange opinions and information in certain areas of the website. Barakha Shop does not filter, edit, publish or review Comments prior to their presence on the website. Comments do not reflect the views and opinions of Barakha Shop,its agents and/or affiliates.
+              This Agreement shall begin on the date hereof. Parts of this website offer an opportunity for users to post and exchange opinions and information in certain areas of the website. Barakha Shop Ltd does not filter, edit, publish or review Comments prior to their presence on the website. Comments do not reflect the views and opinions of Barakha Shop Ltd,its agents and/or affiliates.
             </p>
 
             <h3 className="font-headline text-foreground">4. Governing Law</h3>

@@ -25,7 +25,7 @@ const faqs = [
   },
     {
     question: "What payment methods do you accept?",
-    answer: "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and Barakha Shop gift cards. All transactions are secure and encrypted."
+    answer: "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and Barakha Shop Ltd gift cards. All transactions are secure and encrypted."
   }
 ];
 
