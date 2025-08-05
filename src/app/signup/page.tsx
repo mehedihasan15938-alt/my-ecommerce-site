@@ -51,7 +51,7 @@ export default function SignupPage() {
       console.error("Signup failed:", error);
       toast({
         title: "Signup Failed",
-        description: error.message || "An unexpected error occurred.",
+        description: error.message || "An unexpected error occurred. This user may already exist.",
         variant: "destructive",
       });
       return;

@@ -45,7 +45,7 @@ export default function LoginPage() {
       console.error("Login failed:", error);
       toast({
         title: "Login Failed",
-        description: error.message || "An unexpected error occurred.",
+        description: "Invalid email or password. If you recently migrated, please sign up again.",
         variant: "destructive",
       });
       return;
