@@ -11,13 +11,10 @@ import Image from "next/image";
 
 const navLinks = [
     { href: "/admin", label: "Dashboard", icon: Home },
+    { href: "/admin/orders", label: "Orders", icon: Package },
     { href: "/admin/products", label: "Products", icon: ShoppingCart },
+    { href: "/admin/customers", label: "Customers", icon: Users },
     { href: "/admin/banners", label: "Banners", icon: ImageIcon },
-    // Future links can be added here
-    // { href: "/admin/orders", label: "Orders", icon: Package },
-    // { href: "/admin/customers", label: "Customers", icon: Users },
-    // { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
-    // { href: "/admin/ai-tools", label: "AI Tools", icon: Bot },
 ];
 
 export function AdminSidebar() {

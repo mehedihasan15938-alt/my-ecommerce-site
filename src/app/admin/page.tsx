@@ -1,8 +1,13 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { DollarSign, Users, ShoppingCart, Activity } from "lucide-react";
+import { DollarSign, Users, ShoppingCart, Activity, Package, AlertCircle } from "lucide-react";
 import { SalesChart } from "@/components/charts/sales-chart";
+import { products, categories, brands } from "@/lib/mock-data";
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const orders = [
     { id: 'ORD-001', customer: 'John Doe', date: '2024-07-28', total: 75.00, status: 'Delivered' },
@@ -11,6 +16,9 @@ const orders = [
     { id: 'ORD-004', customer: 'Alice Williams', date: '2024-07-25', total: 250.00, status: 'Delivered' },
     { id: 'ORD-005', customer: 'Charlie Brown', date: '2024-07-24', total: 15.75, status: 'Cancelled' },
 ];
+
+const outOfStockProducts = products.filter(p => p.stock === 0).slice(0, 5);
+const bestSellingProducts = [...products].sort((a,b) => (b.reviews.length * b.rating) - (a.reviews.length * a.rating)).slice(0,5);
 
 
 export default function AdminDashboardPage() {
@@ -51,12 +59,12 @@ export default function AdminDashboardPage() {
                 </Card>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Active Now</CardTitle>
-                        <Activity className="h-4 w-4 text-muted-foreground" />
+                        <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
+                        <Package className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">+573</div>
-                        <p className="text-xs text-muted-foreground">+201 since last hour</p>
+                        <div className="text-2xl font-bold">5,231</div>
+                        <p className="text-xs text-muted-foreground">+12.5% from last month</p>
                     </CardContent>
                 </Card>
             </div>
@@ -104,6 +112,62 @@ export default function AdminDashboardPage() {
                                 ))}
                             </TableBody>
                         </Table>
+                    </CardContent>
+                </Card>
+            </div>
+
+             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Best Selling Products</CardTitle>
+                         <CardDescription>Top performing products in your store.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                       <Table>
+                           <TableBody>
+                               {bestSellingProducts.map(product => (
+                                   <TableRow key={product.id}>
+                                       <TableCell>
+                                           <Image src={product.images[0]} alt={product.name} width={40} height={40} className="rounded-md" />
+                                       </TableCell>
+                                       <TableCell>
+                                           <Link href={`/products/${product.id}`} className="font-medium hover:underline">{product.name}</Link>
+                                           <div className="text-sm text-muted-foreground">{product.category}</div>
+                                       </TableCell>
+                                       <TableCell className="text-right">৳{product.price.toFixed(2)}</TableCell>
+                                   </TableRow>
+                               ))}
+                           </TableBody>
+                       </Table>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><AlertCircle className="text-destructive"/> Low Stock / Out of Stock</CardTitle>
+                         <CardDescription>Products that need restocking soon.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                       <Table>
+                           <TableBody>
+                               {outOfStockProducts.map(product => (
+                                   <TableRow key={product.id}>
+                                        <TableCell>
+                                           <Image src={product.images[0]} alt={product.name} width={40} height={40} className="rounded-md" />
+                                       </TableCell>
+                                       <TableCell>
+                                           <Link href={`/products/${product.id}`} className="font-medium hover:underline">{product.name}</Link>
+                                           <div className="text-sm text-muted-foreground">{product.category}</div>
+                                       </TableCell>
+                                       <TableCell className="text-right">
+                                           <Badge variant="destructive">Out of Stock</Badge>
+                                       </TableCell>
+                                       <TableCell>
+                                           <Button asChild variant="outline" size="sm"><Link href="/admin/products">Restock</Link></Button>
+                                       </TableCell>
+                                   </TableRow>
+                               ))}
+                           </TableBody>
+                       </Table>
                     </CardContent>
                 </Card>
             </div>
