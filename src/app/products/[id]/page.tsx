@@ -77,10 +77,16 @@ export default function ProductDetailPage() {
   const [loadingRecs, setLoadingRecs] = useState(true);
 
   useEffect(() => {
-    if (!product) {
+    if (!productId) return;
+    
+    const currentProduct = allProducts.find(p => p.id === productId);
+    if (!currentProduct) {
       notFound();
       return;
     }
+
+    setMainImage(currentProduct.images[0]);
+    setReviews(currentProduct.reviews);
 
     const fetchRecommendations = async () => {
       setLoadingRecs(true);
@@ -88,28 +94,28 @@ export default function ProductDetailPage() {
           // Mock browsing history for demonstration
           const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
           const recommendations = await getProductRecommendations({
-          browsingHistory,
-          currentProductId: product.id,
+            browsingHistory,
+            currentProductId: currentProduct.id,
           });
           
-          const recProducts = allProducts.filter(p => recommendations.recommendedProductIds.includes(p.id) && p.id !== product.id);
+          const recProducts = allProducts.filter(p => recommendations.recommendedProductIds.includes(p.id) && p.id !== currentProduct.id);
           setRecommendedProducts(recProducts);
       } catch (error) {
           console.error("Failed to get product recommendations:", error);
-          setRecommendedProducts([]); // Set to empty if AI fails
+          // Fallback to a few random items from the same category if AI fails
+          const fallbackRecs = allProducts.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 5);
+          setRecommendedProducts(fallbackRecs);
       } finally {
           setLoadingRecs(false);
       }
     };
 
     fetchRecommendations();
-    setMainImage(product.images[0]);
-    setReviews(product.reviews);
 
-  }, [product]);
+  }, [productId]);
 
   if (!product) {
-    // notFound() is called inside useEffect, so we can return null here to prevent rendering.
+    // This will be handled by notFound() in useEffect, but good practice to have a guard
     return null;
   }
 

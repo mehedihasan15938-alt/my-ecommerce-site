@@ -84,7 +84,8 @@ const prompt = ai.definePrompt({
   Do not recommend the product that the user is currently viewing.
   Consider complementary products that would enhance the user's experience with the current product.
   Products should be relevant to the browsing history.
-  `,config: {
+  `,
+  config: {
     safetySettings: [
       {
         category: 'HARM_CATEGORY_HATE_SPEECH',

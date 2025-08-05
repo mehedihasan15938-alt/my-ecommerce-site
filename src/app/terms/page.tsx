@@ -9,6 +9,7 @@ export default function TermsPage() {
   const [renderedDate, setRenderedDate] = useState('');
 
   useEffect(() => {
+    // This now only runs on the client, preventing the hydration mismatch.
     setRenderedDate(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
   }, []);
 
@@ -19,7 +20,7 @@ export default function TermsPage() {
         <Card className="max-w-4xl mx-auto">
           <CardHeader>
             <CardTitle className="text-4xl font-bold font-headline text-primary text-center">Terms of Service</CardTitle>
-            <p className="text-center text-muted-foreground">Last updated: {renderedDate}</p>
+            <p className="text-center text-muted-foreground">Last updated: {renderedDate || '...'}</p>
           </CardHeader>
           <CardContent className="prose prose-lg max-w-none text-muted-foreground">
             <p>

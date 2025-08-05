@@ -50,4 +50,4 @@ const generateProducts = (count: number) => {
     return generatedProducts;
 };
 
-export const products = generateProducts(5000);
+export const products = generateProducts(500);
