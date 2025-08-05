@@ -1,5 +1,5 @@
 
-export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games", "Automotive", "Jewelry"];
+export const categories = ["Electronics", "Apparel", "Home Goods", "Books", "Beauty", "Groceries", "Sports & Outdoors", "Toys & Games", "Automotive", "Jewelry", "Health & Wellness", "Pet Supplies", "Office Products", "Furniture", "Music", "Movies & TV", "Industrial & Scientific", "Handmade", "Software", "Video Games"];
 export const brands = ["SoundWave", "UrbanWear", "ComfortZone", "HarperOne", "PureLeaf", "FitLife", "Aroma Co.", "KitchenPro", "Dapper", "QuickStride", "AutoGear", "GlamourGems"];
 
 const productTemplates = [
