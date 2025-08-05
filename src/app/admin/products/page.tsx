@@ -50,39 +50,38 @@ export default function AdminProductsPage() {
   };
 
   const onSubmit = async (data: ProductFormValues) => {
-    setIsUploading(true);
-    let imageUrl = '';
-
-    if (imageFile) {
-      try {
-        const storage = getStorage(app);
-        const storageRef = ref(storage, `products/${Date.now()}_${imageFile.name}`);
-        const snapshot = await uploadBytes(storageRef, imageFile);
-        imageUrl = await getDownloadURL(snapshot.ref);
-      } catch (error) {
-        console.error("Image upload failed:", error);
-        toast({
-          title: "Image Upload Failed",
-          description: "Could not upload the product image. Please try again.",
-          variant: "destructive",
-        });
-        setIsUploading(false);
-        return;
-      }
-    } else {
+    if (!imageFile) {
         toast({
             title: "No Image Selected",
             description: "Please select an image file to upload.",
             variant: "destructive",
         });
-        setIsUploading(false);
         return;
+    }
+
+    setIsUploading(true);
+    let imageUrl = '';
+
+    try {
+      const storage = getStorage(app);
+      const storageRef = ref(storage, `products/${Date.now()}_${imageFile.name}`);
+      const snapshot = await uploadBytes(storageRef, imageFile);
+      imageUrl = await getDownloadURL(snapshot.ref);
+    } catch (error) {
+      console.error("Image upload failed:", error);
+      toast({
+        title: "Image Upload Failed",
+        description: "Could not upload the product image. Please try again.",
+        variant: "destructive",
+      });
+      setIsUploading(false);
+      return;
     }
     
     const newProduct = {
         ...data,
         id: `prod_${Date.now()}`,
-        images: [imageUrl || 'https://placehold.co/600x600.png'],
+        images: [imageUrl],
         rating: 0,
         reviews: [],
         discountedPrice: null,
@@ -91,7 +90,6 @@ export default function AdminProductsPage() {
     console.log("New Product Added:", newProduct);
     
     // In a real app, you would save this to your database.
-    // Here we're just adding it to the local state for demonstration.
     setCurrentProducts(prev => [newProduct, ...prev]);
 
     setIsUploading(false);
@@ -99,8 +97,17 @@ export default function AdminProductsPage() {
       title: "Product Added",
       description: `${data.name} has been successfully added.`,
     });
-    form.reset();
+    form.reset({ name: "", description: "", price: 0, stock: 0, category: "", brand: "" });
     setImageFile(null);
+  };
+
+  const deleteProduct = (productId: string) => {
+    // In a real app, you would also delete this from your database and storage.
+    setCurrentProducts(prev => prev.filter(p => p.id !== productId));
+    toast({
+      title: "Product Deleted",
+      description: "The product has been removed.",
+    });
   };
 
   return (
@@ -145,7 +152,7 @@ export default function AdminProductsPage() {
                       name="category"
                       control={form.control}
                       render={({ field }) => (
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value || ''}>
                           <SelectTrigger>
                             <SelectValue placeholder="Select a category" />
                           </SelectTrigger>
@@ -163,7 +170,7 @@ export default function AdminProductsPage() {
                       name="brand"
                       control={form.control}
                       render={({ field }) => (
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value || ''}>
                           <SelectTrigger>
                             <SelectValue placeholder="Select a brand" />
                           </SelectTrigger>
@@ -230,10 +237,10 @@ export default function AdminProductsPage() {
                                 <TableCell>{product.stock}</TableCell>
                                 <TableCell>
                                     <div className="flex gap-2">
-                                        <Button variant="outline" size="icon">
+                                        <Button variant="outline" size="icon" onClick={() => alert('Edit functionality coming soon!')}>
                                             <Edit className="h-4 w-4" />
                                         </Button>
-                                         <Button variant="destructive" size="icon">
+                                         <Button variant="destructive" size="icon" onClick={() => deleteProduct(product.id)}>
                                             <Trash className="h-4 w-4" />
                                         </Button>
                                     </div>
