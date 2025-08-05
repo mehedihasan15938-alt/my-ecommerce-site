@@ -13,6 +13,13 @@ const productTemplates = [
 
 const generateProducts = (count: number) => {
     const generatedProducts = [];
+    // A pseudo-random number generator to ensure consistency between server and client
+    let seed = 12345;
+    const pseudoRandom = () => {
+        const x = Math.sin(seed++) * 10000;
+        return x - Math.floor(x);
+    };
+
     for (let i = 1; i <= count; i++) {
         const category = categories[i % categories.length];
         const brand = brands[i % brands.length];
@@ -20,8 +27,8 @@ const generateProducts = (count: number) => {
         
         const name = template.name.replace('{category}', category).replace('{brand}', brand);
         const description = template.description.replace('{category}', category).replace('{brand}', brand);
-        const price = parseFloat((Math.random() * (1000 - 10) + 10).toFixed(2)) * (i % 50 + 1);
-        const hasDiscount = Math.random() > 0.5;
+        const price = parseFloat((pseudoRandom() * (1000 - 10) + 10).toFixed(2)) * (i % 50 + 1);
+        const hasDiscount = pseudoRandom() > 0.5;
 
         generatedProducts.push({
             id: `prod_${i}`,
@@ -29,8 +36,8 @@ const generateProducts = (count: number) => {
             price: parseFloat(price.toFixed(2)),
             discountedPrice: hasDiscount ? parseFloat((price * 0.8).toFixed(2)) : null,
             images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
-            rating: parseFloat((Math.random() * (5 - 3) + 3).toFixed(1)),
-            stock: Math.floor(Math.random() * 200),
+            rating: parseFloat((pseudoRandom() * (5 - 3) + 3).toFixed(1)),
+            stock: Math.floor(pseudoRandom() * 200),
             category: category,
             brand: brand,
             size: 'N/A',
