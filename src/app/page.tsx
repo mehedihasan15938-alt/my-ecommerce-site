@@ -1,4 +1,6 @@
 
+"use client";
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,6 +10,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { products } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 const ProductCard = ({ product }: { product: typeof products[0] }) => (
     <Card className="w-full max-w-sm overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col border-0 rounded-none h-full">
@@ -49,9 +52,21 @@ const ProductCard = ({ product }: { product: typeof products[0] }) => (
     </Card>
   );
 
+const initialBanners = [
+    { id: 'banner-1', title: 'Electronics Sale', imageUrl: 'https://placehold.co/1200x400.png', hint: 'electronics sale' },
+    { id: 'banner-2', title: 'Fashion Promo', imageUrl: 'https://placehold.co/1200x400.png', hint: 'fashion promo' },
+];
+
 export default function Home() {
+  const [banners, setBanners] = useState(initialBanners);
   const featuredProducts = products.slice(0, 10);
   const newArrivals = products.slice(10, 20);
+
+  // In a real app, you would fetch banners from your database/CMS
+  // useEffect(() => {
+  //   // fetchBanners().then(setBanners);
+  // }, []);
+
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -68,12 +83,11 @@ export default function Home() {
               className="w-full"
             >
               <CarouselContent>
-                <CarouselItem>
-                  <Image src="https://placehold.co/1200x400.png" alt="Sale Banner" width={1200} height={400} className="rounded-lg w-full" data-ai-hint="electronics sale" />
-                </CarouselItem>
-                <CarouselItem>
-                   <Image src="https://placehold.co/1200x400.png" alt="New Arrivals" width={1200} height={400} className="rounded-lg w-full" data-ai-hint="fashion promo" />
-                </CarouselItem>
+                {banners.map((banner) => (
+                    <CarouselItem key={banner.id}>
+                        <Image src={banner.imageUrl} alt={banner.title} width={1200} height={400} className="rounded-lg w-full" data-ai-hint={banner.hint} />
+                    </CarouselItem>
+                ))}
               </CarouselContent>
               <CarouselPrevious className="left-4" />
               <CarouselNext className="right-4" />
@@ -133,3 +147,4 @@ export default function Home() {
     </div>
   );
 }
+

@@ -1,9 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import { Button } from "@/components/ui/button";
-import { Bell, Home, ShoppingCart, Users, Package, Settings, BarChart3, Bot } from "lucide-react";
+import { Bell, Home, ShoppingCart, Users, Package, Settings, BarChart3, Bot, Image as ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +13,7 @@ const navLinks = [
     { href: "/admin", label: "Dashboard", icon: Home },
     { href: "/admin/products", label: "Products", icon: ShoppingCart },
     { href: "/admin/orders", label: "Orders", icon: Package },
+    { href: "/admin/banners", label: "Banners", icon: ImageIcon },
     { href: "/admin/customers", label: "Customers", icon: Users },
     { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
     { href: "/admin/ai-tools", label: "AI Tools", icon: Bot },
@@ -19,6 +21,13 @@ const navLinks = [
 
 export function AdminSidebar() {
     const pathname = usePathname();
+
+    const isCurrentPage = (href: string) => {
+        if (href === "/admin") {
+            return pathname === href;
+        }
+        return pathname.startsWith(href);
+    }
 
     return (
         <div className="hidden border-r bg-card lg:block w-72">
@@ -41,8 +50,7 @@ export function AdminSidebar() {
                                 href={link.href}
                                 className={cn(
                                     "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                                    pathname.startsWith(link.href) && link.href !== "/admin" && "bg-muted text-primary",
-                                    pathname === "/admin" && link.href === "/admin" && "bg-muted text-primary"
+                                    isCurrentPage(link.href) && "bg-muted text-primary"
                                 )}
                             >
                                 <link.icon className="h-4 w-4" />
@@ -64,3 +72,4 @@ export function AdminSidebar() {
         </div>
     );
 }
+

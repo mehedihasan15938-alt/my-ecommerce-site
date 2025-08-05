@@ -1,0 +1,168 @@
+
+"use client";
+
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { app } from "@/lib/firebase";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import Image from "next/image";
+import { Upload, PlusCircle, Trash } from "lucide-react";
+
+const bannerSchema = z.object({
+  title: z.string().min(1, "Banner title is required"),
+  image: z.string().url("Image URL is required").optional(),
+});
+
+type BannerFormValues = z.infer<typeof bannerSchema>;
+
+const initialBanners = [
+    { id: 'banner-1', title: 'Electronics Sale', imageUrl: 'https://placehold.co/1200x400.png' },
+    { id: 'banner-2', title: 'Fashion Promo', imageUrl: 'https://placehold.co/1200x400.png' },
+];
+
+
+export default function AdminBannersPage() {
+  const { toast } = useToast();
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [banners, setBanners] = useState(initialBanners);
+
+  const form = useForm<BannerFormValues>({
+    resolver: zodResolver(bannerSchema),
+  });
+
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files[0]) {
+      setImageFile(event.target.files[0]);
+    }
+  };
+
+  const onSubmit = async (data: BannerFormValues) => {
+    if (!imageFile) {
+        toast({
+            title: "No Image Selected",
+            description: "Please select an image file to upload.",
+            variant: "destructive",
+        });
+        return;
+    }
+
+    setIsUploading(true);
+    let imageUrl = '';
+
+    try {
+      const storage = getStorage(app);
+      const storageRef = ref(storage, `banners/${Date.now()}_${imageFile.name}`);
+      const snapshot = await uploadBytes(storageRef, imageFile);
+      imageUrl = await getDownloadURL(snapshot.ref);
+    } catch (error) {
+      console.error("Image upload failed:", error);
+      toast({
+        title: "Image Upload Failed",
+        description: "Could not upload the banner image. Please try again.",
+        variant: "destructive",
+      });
+      setIsUploading(false);
+      return;
+    }
+    
+    const newBanner = {
+        ...data,
+        id: `banner_${Date.now()}`,
+        imageUrl: imageUrl,
+    };
+
+    console.log("New Banner Added:", newBanner);
+    
+    // In a real app, you would save this to your database.
+    // Here we're just adding it to the local state for demonstration.
+    setBanners(prev => [newBanner, ...prev]);
+
+    setIsUploading(false);
+    toast({
+      title: "Banner Added",
+      description: `The banner "${data.title}" has been successfully added.`,
+    });
+    form.reset();
+    setImageFile(null);
+  };
+  
+  const deleteBanner = (bannerId: string) => {
+    // In a real app, you would also delete this from your database and storage.
+    setBanners(prev => prev.filter(b => b.id !== bannerId));
+    toast({
+      title: "Banner Deleted",
+      description: "The banner has been removed.",
+    });
+  }
+
+
+  return (
+    <div className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
+      <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-headline">Add New Banner</CardTitle>
+            <CardDescription>Fill in the details below to add a new banner to your homepage carousel.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-6">
+              <div className="grid gap-3">
+                <Label htmlFor="title">Banner Title</Label>
+                <Input id="title" type="text" {...form.register("title")} placeholder="e.g. Summer Sale" />
+                {form.formState.errors.title && <p className="text-sm text-destructive">{form.formState.errors.title.message}</p>}
+              </div>
+
+              <div className="grid gap-3">
+                <Label>Banner Image (Recommended size: 1200x400)</Label>
+                <div className="flex items-center gap-4">
+                    <Input id="image-upload" type="file" onChange={handleImageChange} className="hidden" accept="image/*" />
+                    <Label htmlFor="image-upload" className="cursor-pointer flex items-center gap-2 border rounded-md p-2 hover:bg-muted">
+                        <Upload className="h-4 w-4" />
+                        <span>{imageFile ? "Change image" : "Upload image"}</span>
+                    </Label>
+                    {imageFile && <p className="text-sm text-muted-foreground">{imageFile.name}</p>}
+                </div>
+              </div>
+              
+              <Button type="submit" disabled={isUploading}>
+                {isUploading ? "Adding Banner..." : "Add Banner"}
+                {!isUploading && <PlusCircle className="ml-2 h-4 w-4" />}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+        
+        <Card>
+            <CardHeader>
+                <CardTitle>Current Banners</CardTitle>
+                <CardDescription>A list of banners currently active on your site.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4 md:grid-cols-2">
+                {banners.map(banner => (
+                    <Card key={banner.id} className="overflow-hidden">
+                        <Image src={banner.imageUrl} alt={banner.title} width={600} height={200} className="w-full object-cover" />
+                        <div className="p-4 flex justify-between items-center">
+                            <p className="font-medium">{banner.title}</p>
+                            <Button variant="destructive" size="icon" onClick={() => deleteBanner(banner.id)}>
+                                <Trash className="h-4 w-4" />
+                                <span className="sr-only">Delete Banner</span>
+                            </Button>
+                        </div>
+                    </Card>
+                ))}
+            </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
