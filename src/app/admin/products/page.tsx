@@ -91,11 +91,11 @@ export default function AdminProductsPage() {
       const storageRef = ref(storage, `products/${Date.now()}_${imageFile.name}`);
       const snapshot = await uploadBytes(storageRef, imageFile);
       imageUrl = await getDownloadURL(snapshot.ref);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Image upload failed:", error);
       toast({
         title: "Image Upload Failed",
-        description: "Could not upload the product image. Please try again.",
+        description: `Error: ${error.code}. Please check your Firebase Storage rules and network connection.`,
         variant: "destructive",
       });
       setIsUploading(false);
@@ -276,5 +276,3 @@ export default function AdminProductsPage() {
     </div>
   );
 }
-
-    

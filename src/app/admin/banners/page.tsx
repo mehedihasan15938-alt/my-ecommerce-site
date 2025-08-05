@@ -53,6 +53,7 @@ export default function AdminBannersPage() {
   const updateBanners = (newBanners: {id: string, title: string, imageUrl: string}[]) => {
       setBanners(newBanners);
       localStorage.setItem(BANNERS_STORAGE_KEY, JSON.stringify(newBanners));
+      window.dispatchEvent(new Event('storage'));
   }
 
 
@@ -84,11 +85,11 @@ export default function AdminBannersPage() {
       const storageRef = ref(storage, `banners/${Date.now()}_${imageFile.name}`);
       const snapshot = await uploadBytes(storageRef, imageFile);
       imageUrl = await getDownloadURL(snapshot.ref);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Image upload failed:", error);
       toast({
         title: "Image Upload Failed",
-        description: "Could not upload the banner image. Please try again.",
+        description: `Error: ${error.code}. Please check your Firebase Storage rules and network connection.`,
         variant: "destructive",
       });
       setIsUploading(false);
