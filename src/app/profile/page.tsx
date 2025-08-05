@@ -15,14 +15,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Edit, MapPin, Package, Settings } from 'lucide-react';
+import { Edit, MapPin, Package, Settings, Shield } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import Link from 'next/link';
 
 const orders = [
   { id: 'ORD-001', date: '2024-05-20', total: 75.00, status: 'Delivered' },
   { id: 'ORD-002', date: '2024-06-10', total: 125.50, status: 'Shipped' },
   { id: 'ORD-003', date: '2024-06-15', total: 42.00, status: 'Processing' },
 ];
+
+const ADMIN_EMAIL = "mehedihasan15939@gmail.com";
 
 export default function ProfilePage() {
   const [user, setUser] = useState<FirebaseUser | null>(null);
@@ -80,6 +83,8 @@ export default function ProfilePage() {
     return name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
   }
 
+  const isUserAdmin = user && user.email === ADMIN_EMAIL;
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -95,11 +100,19 @@ export default function ProfilePage() {
                 <CardTitle className="font-headline">{user.displayName || 'User'}</CardTitle>
                 <CardDescription>{user.email}</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-2">
                 <Button className="w-full">
                   <Edit className="mr-2 h-4 w-4" />
                   Edit Profile
                 </Button>
+                {isUserAdmin && (
+                    <Button variant="outline" className="w-full" asChild>
+                        <Link href="/admin">
+                            <Shield className="mr-2 h-4 w-4" />
+                            Admin Panel
+                        </Link>
+                    </Button>
+                )}
               </CardContent>
             </Card>
           </aside>

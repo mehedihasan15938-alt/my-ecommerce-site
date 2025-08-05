@@ -23,6 +23,8 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
+const ADMIN_EMAIL = "mehedihasan15939@gmail.com";
+
 export default function LoginPage() {
   const { toast } = useToast();
   const router = useRouter();
@@ -37,12 +39,18 @@ export default function LoginPage() {
   async function onSubmit(data: LoginFormValues) {
     const auth = getAuth(app);
     try {
-      await signInWithEmailAndPassword(auth, data.email, data.password);
+      const userCredential = await signInWithEmailAndPassword(auth, data.email, data.password);
       toast({
         title: "Logged In!",
         description: "Welcome back!",
       });
-      router.push('/profile');
+
+      if(userCredential.user.email === ADMIN_EMAIL) {
+          router.push('/admin');
+      } else {
+          router.push('/profile');
+      }
+
     } catch(error: any) {
       console.error("Login failed:", error);
       toast({
