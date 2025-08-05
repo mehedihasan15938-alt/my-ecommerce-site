@@ -80,10 +80,7 @@ export default function AdminBannersPage() {
         imageUrl: imageUrl,
     };
 
-    console.log("New Banner Added:", newBanner);
-    
     // In a real app, you would save this to your database.
-    // Here we're just adding it to the local state for demonstration.
     setBanners(prev => [newBanner, ...prev]);
 
     setIsUploading(false);
@@ -165,5 +162,3 @@ export default function AdminBannersPage() {
     </div>
   );
 }
-
-    

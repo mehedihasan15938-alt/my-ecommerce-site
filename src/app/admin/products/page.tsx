@@ -87,8 +87,6 @@ export default function AdminProductsPage() {
         discountedPrice: null,
     };
 
-    console.log("New Product Added:", newProduct);
-    
     // In a real app, you would save this to your database.
     setCurrentProducts(prev => [newProduct, ...prev]);
 
@@ -255,5 +253,3 @@ export default function AdminProductsPage() {
     </div>
   );
 }
-
-    
