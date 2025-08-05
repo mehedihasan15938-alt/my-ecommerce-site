@@ -63,6 +63,8 @@ export default function Home() {
   const newArrivals = products.slice(10, 20);
 
   // In a real app, you would fetch banners from your database/CMS
+  // For demonstration, we'll assume banners could be updated via an admin panel
+  // and stored in a place accessible to the frontend (like local state or a global store).
   // useEffect(() => {
   //   // fetchBanners().then(setBanners);
   // }, []);
@@ -147,4 +149,3 @@ export default function Home() {
     </div>
   );
 }
-
