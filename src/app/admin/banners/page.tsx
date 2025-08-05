@@ -75,8 +75,8 @@ export default function AdminBannersPage() {
     }
     
     const newBanner = {
-        ...data,
         id: `banner_${Date.now()}`,
+        title: data.title,
         imageUrl: imageUrl,
     };
 
@@ -91,7 +91,7 @@ export default function AdminBannersPage() {
       title: "Banner Added",
       description: `The banner "${data.title}" has been successfully added.`,
     });
-    form.reset();
+    form.reset({ title: ''});
     setImageFile(null);
   };
   
@@ -165,3 +165,5 @@ export default function AdminBannersPage() {
     </div>
   );
 }
+
+    
