@@ -2,8 +2,8 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { getAuth, onAuthStateChanged, User as FirebaseUser } from "firebase/auth";
-import { app } from "@/lib/firebase";
+import { supabase } from "@/lib/supabase";
+import type { User } from "@supabase/supabase-js";
 import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/layout/AdminSidebar';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -15,14 +15,14 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [isAuthorized, setIsAuthorized] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
-    const auth = getAuth(app);
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      const currentUser = session?.user ?? null;
       if (currentUser && currentUser.email === ADMIN_EMAIL) {
         setUser(currentUser);
         setIsAuthorized(true);
@@ -32,7 +32,24 @@ export default function AdminLayout({
       }
       setLoading(false);
     });
-    return () => unsubscribe();
+
+    // Initial check
+    (async () => {
+      const { data: { user: currentUser } } = await supabase.auth.getUser();
+       if (currentUser && currentUser.email === ADMIN_EMAIL) {
+        setUser(currentUser);
+        setIsAuthorized(true);
+      } else {
+        router.push('/login');
+        setIsAuthorized(false);
+      }
+      setLoading(false);
+    })();
+
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, [router]);
 
   if (loading) {

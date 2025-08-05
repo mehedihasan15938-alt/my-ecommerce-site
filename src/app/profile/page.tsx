@@ -2,8 +2,8 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { getAuth, onAuthStateChanged, User as FirebaseUser } from "firebase/auth";
-import { app } from "@/lib/firebase";
+import { supabase } from "@/lib/supabase";
+import type { User } from "@supabase/supabase-js";
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -18,6 +18,7 @@ import { Label } from '@/components/ui/label';
 import { Edit, MapPin, Package, Settings, Shield } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 const orders = [
   { id: 'ORD-001', date: '2024-05-20', total: 75.00, status: 'Delivered' },
@@ -28,21 +29,36 @@ const orders = [
 const ADMIN_EMAIL = "mehedihasan15939@gmail.com";
 
 export default function ProfilePage() {
-  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const { toast } = useToast();
 
   useEffect(() => {
-    const auth = getAuth(app);
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
-      } else {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      const currentUser = session?.user ?? null;
+      if (!currentUser) {
         router.push('/login');
+      } else {
+        setUser(currentUser);
       }
       setLoading(false);
     });
-    return () => unsubscribe();
+
+    // Initial check
+    (async () => {
+      const { data: { user: currentUser } } = await supabase.auth.getUser();
+      if (!currentUser) {
+        router.push('/login');
+      } else {
+        setUser(currentUser);
+      }
+      setLoading(false);
+    })();
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, [router]);
 
   if (loading) {
@@ -78,12 +94,15 @@ export default function ProfilePage() {
     return null; // or a redirect component
   }
   
-  const getInitials = (name: string | null) => {
-    if (!name) return 'U';
-    return name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+  const getInitials = (email: string | undefined) => {
+    if (!email) return 'U';
+    return email.substring(0,2).toUpperCase();
   }
 
   const isUserAdmin = user && user.email === ADMIN_EMAIL;
+  
+  const displayName = user.user_metadata?.name || user.email;
+  const avatarUrl = user.user_metadata?.avatar_url;
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -94,10 +113,10 @@ export default function ProfilePage() {
             <Card>
               <CardHeader className="text-center">
                 <Avatar className="w-24 h-24 mx-auto mb-4 border-4 border-primary">
-                  <AvatarImage src={user.photoURL || 'https://placehold.co/128x128.png'} alt={user.displayName || 'User'} />
-                  <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
+                  <AvatarImage src={avatarUrl || 'https://placehold.co/128x128.png'} alt={displayName} />
+                  <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
                 </Avatar>
-                <CardTitle className="font-headline">{user.displayName || 'User'}</CardTitle>
+                <CardTitle className="font-headline">{displayName}</CardTitle>
                 <CardDescription>{user.email}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-2">
@@ -169,7 +188,7 @@ export default function ProfilePage() {
                   <CardContent className="space-y-6">
                     <div className="space-y-2">
                         <Label htmlFor="name">Full Name</Label>
-                        <Input id="name" defaultValue={user.displayName || ''} />
+                        <Input id="name" defaultValue={user.user_metadata?.name || ''} />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="email">Email</Label>

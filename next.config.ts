@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'firebasestorage.googleapis.com',
+        hostname: 'hbqhbesdupqflpvujxre.supabase.co',
         port: '',
         pathname: '/**',
       }

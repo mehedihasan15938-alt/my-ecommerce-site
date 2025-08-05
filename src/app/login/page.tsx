@@ -12,8 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
-import { app } from "@/lib/firebase";
+import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
 const loginSchema = z.object({
@@ -37,27 +36,32 @@ export default function LoginPage() {
   });
 
   async function onSubmit(data: LoginFormValues) {
-    const auth = getAuth(app);
-    try {
-      const userCredential = await signInWithEmailAndPassword(auth, data.email, data.password);
-      toast({
-        title: "Logged In!",
-        description: "Welcome back!",
-      });
+    const { data: { user }, error } = await supabase.auth.signInWithPassword({
+      email: data.email,
+      password: data.password,
+    });
 
-      if(userCredential.user.email === ADMIN_EMAIL) {
-          router.push('/admin');
-      } else {
-          router.push('/profile');
-      }
-
-    } catch(error: any) {
+    if (error) {
       console.error("Login failed:", error);
       toast({
         title: "Login Failed",
         description: error.message || "An unexpected error occurred.",
         variant: "destructive",
       });
+      return;
+    }
+    
+    if (user) {
+        toast({
+            title: "Logged In!",
+            description: "Welcome back!",
+        });
+
+        if(user.email === ADMIN_EMAIL) {
+            router.push('/admin');
+        } else {
+            router.push('/profile');
+        }
     }
   }
 

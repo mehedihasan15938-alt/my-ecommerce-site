@@ -12,9 +12,8 @@ import { products as initialProducts } from "@/lib/mock-data";
 import Image from "next/image";
 import { ThemeToggle } from "../theme-toggle";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
-import type { User as FirebaseUser } from "firebase/auth";
-import { app } from "@/lib/firebase";
+import { supabase } from "@/lib/supabase";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 
@@ -25,7 +24,7 @@ export function Header() {
   const [suggestions, setSuggestions] = useState<typeof initialProducts>([]);
   const [products, setProducts] = useState(initialProducts);
   const [isPopoverOpen, setPopoverOpen] = useState(false);
-  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [user, setUser] = useState<SupabaseUser | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const { toast } = useToast();
@@ -43,29 +42,37 @@ export function Header() {
       setProducts(initialProducts);
     }
 
-    const auth = getAuth(app);
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      setUser(session?.user ?? null);
     });
-    return () => unsubscribe();
+
+    // Initial check
+    (async () => {
+        const { data: { user } } = await supabase.auth.getUser();
+        setUser(user);
+    })();
+
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
 
   const handleLogout = async () => {
-    const auth = getAuth(app);
-    try {
-      await auth.signOut();
-      toast({
-        title: "Logged Out",
-        description: "You have been successfully logged out.",
-      });
-      router.push('/');
-    } catch (error) {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
       console.error("Logout failed:", error);
       toast({
         title: "Logout Failed",
         description: "An error occurred while logging out.",
         variant: "destructive"
       });
+    } else {
+       toast({
+        title: "Logged Out",
+        description: "You have been successfully logged out.",
+      });
+      router.push('/');
     }
   };
 
@@ -235,5 +242,3 @@ export function Header() {
     </header>
   );
 }
-
-    

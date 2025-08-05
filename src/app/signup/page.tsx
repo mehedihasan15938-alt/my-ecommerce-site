@@ -12,8 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
-import { app } from "@/lib/firebase";
+import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
 
@@ -38,21 +37,32 @@ export default function SignupPage() {
   });
 
   async function onSubmit(data: SignupFormValues) {
-    const auth = getAuth(app);
-    try {
-      await createUserWithEmailAndPassword(auth, data.email, data.password);
-      toast({
-        title: "Account Created!",
-        description: "Welcome to Barakha Shop Ltd! Please log in.",
-      });
-      router.push('/login');
-    } catch (error: any) {
+    const { data: signUpData, error } = await supabase.auth.signUp({
+      email: data.email,
+      password: data.password,
+      options: {
+        data: {
+          name: data.name,
+        },
+      },
+    });
+
+    if (error) {
       console.error("Signup failed:", error);
       toast({
         title: "Signup Failed",
         description: error.message || "An unexpected error occurred.",
         variant: "destructive",
       });
+      return;
+    }
+
+    if (signUpData.user) {
+        toast({
+            title: "Account Created!",
+            description: "Welcome to Barakha Shop Ltd! Please check your email to verify your account and then log in.",
+        });
+        router.push('/login');
     }
   }
 

@@ -5,8 +5,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { app } from "@/lib/firebase";
+import { supabase } from "@/lib/supabase";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -81,15 +80,26 @@ export default function AdminBannersPage() {
     let imageUrl = '';
 
     try {
-      const storage = getStorage(app);
-      const storageRef = ref(storage, `banners/${Date.now()}_${imageFile.name}`);
-      const snapshot = await uploadBytes(storageRef, imageFile);
-      imageUrl = await getDownloadURL(snapshot.ref);
+      const filePath = `banners/${Date.now()}_${imageFile.name}`;
+      const { data: uploadData, error } = await supabase.storage
+        .from('banners') // Make sure you have a 'banners' bucket in Supabase
+        .upload(filePath, imageFile);
+
+      if (error) {
+        throw error;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from('banners')
+        .getPublicUrl(filePath);
+      
+      imageUrl = urlData.publicUrl;
+
     } catch (error: any) {
       console.error("Image upload failed:", error);
       toast({
         title: "Image Upload Failed",
-        description: `Error: ${error.code}. Please check your Firebase Storage rules and network connection.`,
+        description: `Error: ${error.message}. Please check your Supabase Storage rules and network connection.`,
         variant: "destructive",
       });
       setIsUploading(false);
