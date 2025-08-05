@@ -17,6 +17,7 @@ import Image from "next/image";
 import { products as initialProducts } from "@/lib/mock-data";
 import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect } from 'react';
+import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 const checkoutSchema = z.object({
   billingAddress: z.object({
@@ -41,6 +42,8 @@ const PRODUCTS_STORAGE_KEY = 'barakha-shop-products';
 export default function CheckoutPage() {
   const { toast } = useToast();
   const [products, setProducts] = useState(initialProducts);
+  const [isBkashModalOpen, setBkashModalOpen] = useState(false);
+  const [orderTotal, setOrderTotal] = useState(0);
 
   useEffect(() => {
     try {
@@ -63,22 +66,40 @@ export default function CheckoutPage() {
       paymentMethod: "cod",
     },
   });
-
-  function onSubmit(data: CheckoutFormValues) {
-    console.log(data);
-    toast({
-      title: "Order Placed!",
-      description: "Thank you for your purchase. We'll process your order shortly.",
-    });
-  }
-
+  
   const cartItems = products.slice(0, 2);
   const subtotal = cartItems.reduce((acc, item) => acc + (item.discountedPrice || item.price), 0);
   const shippingCost = 50.00;
   const total = subtotal + shippingCost;
 
 
+  function onSubmit(data: CheckoutFormValues) {
+    console.log(data);
+    setOrderTotal(total);
+
+    if (data.paymentMethod === 'bkash') {
+        setBkashModalOpen(true);
+    } else {
+        toast({
+            title: "Order Placed!",
+            description: "Thank you for your purchase. We'll process your order shortly.",
+        });
+        form.reset();
+    }
+  }
+
+  const handleBkashPaymentSuccess = () => {
+    setBkashModalOpen(false);
+    toast({
+        title: "Order Placed Successfully!",
+        description: "Your bKash payment has been confirmed. We'll process your order shortly.",
+    });
+    form.reset();
+  }
+
+
   return (
+    <>
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="container mx-auto px-4 my-8 flex-grow">
@@ -269,7 +290,27 @@ export default function CheckoutPage() {
       </main>
       <Footer />
     </div>
+
+    <AlertDialog open={isBkashModalOpen} onOpenChange={setBkashModalOpen}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+            <AlertDialogTitle className="font-headline">bKash Payment</AlertDialogTitle>
+            <AlertDialogDescription>
+                Please complete your payment to finalize the order.
+            </AlertDialogDescription>
+            </AlertDialogHeader>
+            <div className="text-center my-4">
+                <p>Total Amount: <span className="font-bold text-lg">৳{orderTotal.toFixed(2)}</span></p>
+                <p className="mt-2">Send money to our bKash merchant number:</p>
+                <p className="font-bold text-xl my-2 text-primary">01XXXXXXXXX</p>
+                <p className="text-sm text-muted-foreground">(This is a simulated payment process)</p>
+            </div>
+            <AlertDialogFooter>
+                <Button variant="outline" onClick={() => setBkashModalOpen(false)}>Cancel</Button>
+                <AlertDialogAction onClick={handleBkashPaymentSuccess}>Payment Completed</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
+  </>
   );
 }
-
-    
