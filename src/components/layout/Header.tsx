@@ -121,7 +121,7 @@ export function Header() {
                             href="/"
                             className="flex items-center gap-2 text-lg font-semibold"
                         >
-                            <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
+                            <ShoppingCart className="h-8 w-8 text-primary" />
                             <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
                         </Link>
                         {navLinks.map((link) => (
@@ -133,7 +133,7 @@ export function Header() {
                     </SheetContent>
                 </Sheet>
                 <Link href="/" className="flex items-center gap-2">
-                    <Image src="https://placehold.co/200x120.png" alt="Barakha Shop Ltd Logo" width={80} height={48} data-ai-hint="logo"/>
+                    <ShoppingCart className="h-8 w-8 text-primary" />
                     <span className="font-bold text-2xl font-headline text-primary hidden md:inline">Barakha Shop Ltd</span>
                 </Link>
             </div>
@@ -235,5 +235,3 @@ export function Header() {
     </header>
   );
 }
-
-    
