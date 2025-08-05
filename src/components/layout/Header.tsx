@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/s
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Search, ShoppingCart, User, Menu, Heart, LogOut, Shield } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Heart, LogOut, Shield, Bot } from "lucide-react";
 import React, { useState, useEffect, useRef } from 'react';
 import { products as initialProducts } from "@/lib/mock-data";
 import Image from "next/image";
@@ -121,7 +121,7 @@ export function Header() {
                             href="/"
                             className="flex items-center gap-2 text-lg font-semibold"
                         >
-                            <Image src="/logo.png" alt="Barakha Shop Ltd Logo" width={40} height={40} />
+                            <Bot className="h-10 w-10 text-primary" />
                             <span className="font-bold text-xl font-headline">Barakha Shop Ltd</span>
                         </Link>
                         {navLinks.map((link) => (
@@ -133,7 +133,7 @@ export function Header() {
                     </SheetContent>
                 </Sheet>
                 <Link href="/" className="flex items-center gap-2">
-                    <Image src="/logo.png" alt="Barakha Shop Ltd Logo" width={50} height={50} className="h-10 w-auto md:h-12"/>
+                    <Bot className="h-10 w-10 text-primary md:h-12 md:w-12"/>
                     <span className="font-bold text-2xl font-headline text-primary hidden md:inline">Barakha Shop Ltd</span>
                 </Link>
             </div>
@@ -235,3 +235,5 @@ export function Header() {
     </header>
   );
 }
+
+    
