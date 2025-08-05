@@ -51,11 +51,11 @@ export default function ContactPage() {
             <div className="space-y-6">
               <div className="flex items-center gap-4">
                 <Phone className="h-6 w-6 text-primary" />
-                <span className="text-lg">+1 (234) 567-890</span>
+                <span className="text-lg">01342983001</span>
               </div>
               <div className="flex items-center gap-4">
                 <Mail className="h-6 w-6 text-primary" />
-                <span className="text-lg">support@barakhashop.com</span>
+                <span className="text-lg">mehedihasan3001m@mail.com</span>
               </div>
               <div className="flex items-center gap-4">
                 <MapPin className="h-6 w-6 text-primary" />
