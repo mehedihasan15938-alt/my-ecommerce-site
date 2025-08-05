@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -28,12 +28,33 @@ const initialBanners = [
     { id: 'banner-2', title: 'Fashion Promo', imageUrl: 'https://placehold.co/1200x400.png' },
 ];
 
+const BANNERS_STORAGE_KEY = 'barakha-shop-banners';
 
 export default function AdminBannersPage() {
   const { toast } = useToast();
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [banners, setBanners] = useState(initialBanners);
+  const [banners, setBanners] = useState<{id: string, title: string, imageUrl: string}[]>([]);
+
+  useEffect(() => {
+    try {
+      const storedBanners = localStorage.getItem(BANNERS_STORAGE_KEY);
+      if (storedBanners) {
+        setBanners(JSON.parse(storedBanners));
+      } else {
+        setBanners(initialBanners);
+      }
+    } catch (error) {
+        console.error("Failed to parse banners from localStorage", error);
+        setBanners(initialBanners);
+    }
+  }, []);
+
+  const updateBanners = (newBanners: {id: string, title: string, imageUrl: string}[]) => {
+      setBanners(newBanners);
+      localStorage.setItem(BANNERS_STORAGE_KEY, JSON.stringify(newBanners));
+  }
+
 
   const form = useForm<BannerFormValues>({
     resolver: zodResolver(bannerSchema),
@@ -80,8 +101,7 @@ export default function AdminBannersPage() {
         imageUrl: imageUrl,
     };
 
-    // In a real app, you would save this to your database.
-    setBanners(prev => [newBanner, ...prev]);
+    updateBanners([newBanner, ...banners]);
 
     setIsUploading(false);
     toast({
@@ -94,7 +114,8 @@ export default function AdminBannersPage() {
   
   const deleteBanner = (bannerId: string) => {
     // In a real app, you would also delete this from your database and storage.
-    setBanners(prev => prev.filter(b => b.id !== bannerId));
+    const updatedBanners = banners.filter(b => b.id !== bannerId);
+    updateBanners(updatedBanners);
     toast({
       title: "Banner Deleted",
       description: "The banner has been removed.",

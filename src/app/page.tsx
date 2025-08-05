@@ -57,17 +57,43 @@ const initialBanners = [
     { id: 'banner-2', title: 'Fashion Promo', imageUrl: 'https://placehold.co/1200x400.png', hint: 'fashion promo' },
 ];
 
+const BANNERS_STORAGE_KEY = 'barakha-shop-banners';
+
 export default function Home() {
-  const [banners, setBanners] = useState(initialBanners);
+  const [banners, setBanners] = useState<{id: string, title: string, imageUrl: string, hint?: string}[]>([]);
   const featuredProducts = products.slice(0, 10);
   const newArrivals = products.slice(10, 20);
 
-  // In a real app, you would fetch banners from your database/CMS
-  // For demonstration, we'll assume banners could be updated via an admin panel
-  // and stored in a place accessible to the frontend (like local state or a global store).
-  // useEffect(() => {
-  //   // fetchBanners().then(setBanners);
-  // }, []);
+  useEffect(() => {
+    try {
+      const storedBanners = localStorage.getItem(BANNERS_STORAGE_KEY);
+      if (storedBanners) {
+        setBanners(JSON.parse(storedBanners));
+      } else {
+        setBanners(initialBanners);
+      }
+    } catch(error) {
+      console.error("Failed to parse banners from localStorage", error);
+      setBanners(initialBanners);
+    }
+
+    const handleStorageChange = (event: StorageEvent) => {
+        if (event.key === BANNERS_STORAGE_KEY && event.newValue) {
+            try {
+                setBanners(JSON.parse(event.newValue));
+            } catch (error) {
+                console.error("Failed to parse banners from storage event", error);
+            }
+        }
+    }
+    
+    window.addEventListener('storage', handleStorageChange);
+
+    return () => {
+        window.removeEventListener('storage', handleStorageChange);
+    }
+
+  }, []);
 
 
   return (
@@ -87,7 +113,7 @@ export default function Home() {
               <CarouselContent>
                 {banners.map((banner) => (
                     <CarouselItem key={banner.id}>
-                        <Image src={banner.imageUrl} alt={banner.title} width={1200} height={400} className="rounded-lg w-full" data-ai-hint={banner.hint} />
+                        <Image src={banner.imageUrl} alt={banner.title} width={1200} height={400} className="rounded-lg w-full" data-ai-hint={banner.hint || "banner image"} />
                     </CarouselItem>
                 ))}
               </CarouselContent>
