@@ -43,11 +43,19 @@ export default function LoginPage() {
 
     if (error) {
       console.error("Login failed:", error);
-      toast({
-        title: "Login Failed",
-        description: "Invalid email or password. If you recently migrated, please sign up again.",
-        variant: "destructive",
-      });
+      if (error.message.includes("Email not confirmed")) {
+          toast({
+            title: "Verification Required",
+            description: "Please check your inbox and verify your email address to log in.",
+            variant: "destructive",
+          });
+      } else {
+        toast({
+            title: "Login Failed",
+            description: "Invalid email or password. Please try again.",
+            variant: "destructive",
+        });
+      }
       return;
     }
     
