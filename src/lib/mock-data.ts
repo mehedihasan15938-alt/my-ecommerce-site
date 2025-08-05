@@ -21,9 +21,9 @@ const generateProducts = (count: number) => {
     };
 
     for (let i = 1; i <= count; i++) {
-        const category = categories[i % categories.length];
-        const brand = brands[i % brands.length];
-        const template = productTemplates[i % productTemplates.length];
+        const category = categories[Math.floor(pseudoRandom() * categories.length)];
+        const brand = brands[Math.floor(pseudoRandom() * brands.length)];
+        const template = productTemplates[Math.floor(pseudoRandom() * productTemplates.length)];
         
         const name = template.name.replace('{category}', category).replace('{brand}', brand);
         const description = template.description.replace('{category}', category).replace('{brand}', brand);

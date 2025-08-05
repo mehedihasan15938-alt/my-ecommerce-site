@@ -9,7 +9,7 @@ export default function TermsPage() {
   const [renderedDate, setRenderedDate] = useState('');
 
   useEffect(() => {
-    // This now only runs on the client, preventing the hydration mismatch.
+    // This runs only on the client, preventing hydration mismatches.
     setRenderedDate(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
   }, []);
 

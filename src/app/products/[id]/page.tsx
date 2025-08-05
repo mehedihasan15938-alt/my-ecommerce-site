@@ -70,7 +70,7 @@ export default function ProductDetailPage() {
   const productId = typeof params.id === 'string' ? params.id : '';
   
   const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [product, setProduct] = useState<Product | undefined>(undefined);
+  const product = allProducts.find(p => p.id === productId);
 
   const { toast } = useToast();
   
@@ -81,28 +81,27 @@ export default function ProductDetailPage() {
   const [loadingRecs, setLoadingRecs] = useState(true);
 
   useEffect(() => {
+    let products: Product[] = initialProducts;
     try {
       const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
-      const products = storedProducts ? JSON.parse(storedProducts) : initialProducts;
-      setAllProducts(products);
+      if(storedProducts) {
+        products = JSON.parse(storedProducts);
+      }
     } catch (error) {
       console.error("Failed to parse products from localStorage", error);
-      setAllProducts(initialProducts);
+      products = initialProducts;
     }
+    setAllProducts(products);
   }, []);
 
   useEffect(() => {
-    if (!productId || allProducts.length === 0) return;
-    
-    const currentProduct = allProducts.find(p => p.id === productId);
-    if (!currentProduct) {
-      notFound();
+    if (!product) {
+      if(allProducts.length > 0) notFound();
       return;
     }
     
-    setProduct(currentProduct);
-    setMainImage(currentProduct.images[0]);
-    setReviews(currentProduct.reviews);
+    setMainImage(product.images[0]);
+    setReviews(product.reviews);
 
     const fetchRecommendations = async () => {
       setLoadingRecs(true);
@@ -111,27 +110,28 @@ export default function ProductDetailPage() {
           const browsingHistory = "Classic Cotton T-Shirt, Smart Fitness Tracker";
           const recommendations = await getProductRecommendations({
             browsingHistory,
-            currentProductId: currentProduct.id,
+            currentProductId: product.id,
           });
           
-          const recProducts = allProducts.filter(p => recommendations.recommendedProductIds.includes(p.id) && p.id !== currentProduct.id);
+          const recProducts = allProducts.filter(p => recommendations.recommendedProductIds.includes(p.id) && p.id !== product.id);
           setRecommendedProducts(recProducts);
       } catch (error) {
           console.error("Failed to get product recommendations:", error);
           // Fallback to a few random items from the same category if AI fails
-          const fallbackRecs = allProducts.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 5);
+          const fallbackRecs = allProducts.filter(p => p.category === product.category && p.id !== product.id).slice(0, 5);
           setRecommendedProducts(fallbackRecs);
       } finally {
           setLoadingRecs(false);
       }
     };
 
-    fetchRecommendations();
+    if (allProducts.length > 0) {
+        fetchRecommendations();
+    }
 
-  }, [productId, allProducts]);
+  }, [productId, allProducts, product]);
 
   if (!product) {
-    // This will be handled by notFound() in useEffect, but good practice to have a guard
     return null;
   }
 
@@ -314,5 +314,3 @@ export default function ProductDetailPage() {
     </div>
   );
 }
-
-    
