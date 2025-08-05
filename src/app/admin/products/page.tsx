@@ -69,6 +69,14 @@ export default function AdminProductsPage() {
         setIsUploading(false);
         return;
       }
+    } else {
+        toast({
+            title: "No Image Selected",
+            description: "Please select an image file to upload.",
+            variant: "destructive",
+        });
+        setIsUploading(false);
+        return;
     }
     
     const newProduct = {
