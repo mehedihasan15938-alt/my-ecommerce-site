@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Search, ShoppingCart, User, Menu, Heart, LogOut, Shield } from "lucide-react";
 import React, { useState, useEffect, useRef } from 'react';
-import { products } from "@/lib/mock-data";
+import { products as initialProducts } from "@/lib/mock-data";
 import Image from "next/image";
 import { ThemeToggle } from "../theme-toggle";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
@@ -18,10 +18,12 @@ import { app } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 
+const PRODUCTS_STORAGE_KEY = 'barakha-shop-products';
 
 export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [suggestions, setSuggestions] = useState<typeof products>([]);
+  const [suggestions, setSuggestions] = useState<typeof initialProducts>([]);
+  const [products, setProducts] = useState(initialProducts);
   const [isPopoverOpen, setPopoverOpen] = useState(false);
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
@@ -29,6 +31,18 @@ export function Header() {
   const { toast } = useToast();
 
   useEffect(() => {
+    try {
+      const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (storedProducts) {
+        setProducts(JSON.parse(storedProducts));
+      } else {
+        setProducts(initialProducts);
+      }
+    } catch (error) {
+      console.error("Failed to parse products from localStorage", error);
+      setProducts(initialProducts);
+    }
+
     const auth = getAuth(app);
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -65,7 +79,7 @@ export function Header() {
       setSuggestions([]);
       setPopoverOpen(false);
     }
-  }, [searchQuery]);
+  }, [searchQuery, products]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -185,9 +199,11 @@ export function Header() {
                         <DropdownMenuItem asChild>
                           <Link href="/profile">Profile</Link>
                         </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <Link href="/admin"><Shield className="mr-2 h-4 w-4" />Admin</Link>
-                        </DropdownMenuItem>
+                        {user.email === 'mehedihasan15939@gmail.com' && (
+                            <DropdownMenuItem asChild>
+                                <Link href="/admin"><Shield className="mr-2 h-4 w-4" />Admin</Link>
+                            </DropdownMenuItem>
+                        )}
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={handleLogout}>
                           <LogOut className="mr-2 h-4 w-4" />
@@ -219,3 +235,5 @@ export function Header() {
     </header>
   );
 }
+
+    

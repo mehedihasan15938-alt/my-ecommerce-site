@@ -8,11 +8,13 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { products } from '@/lib/mock-data';
+import { products as initialProducts } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
-const ProductCard = ({ product }: { product: typeof products[0] }) => (
+type Product = typeof initialProducts[0];
+
+const ProductCard = ({ product }: { product: Product }) => (
     <Card className="w-full max-w-sm overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col border-0 rounded-none h-full">
       <CardHeader className="p-0">
         <Link href={`/products/${product.id}`} className="block">
@@ -58,13 +60,17 @@ const initialBanners = [
 ];
 
 const BANNERS_STORAGE_KEY = 'barakha-shop-banners';
+const PRODUCTS_STORAGE_KEY = 'barakha-shop-products';
+
 
 export default function Home() {
   const [banners, setBanners] = useState<{id: string, title: string, imageUrl: string, hint?: string}[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+
   const featuredProducts = products.slice(0, 10);
   const newArrivals = products.slice(10, 20);
 
-  useEffect(() => {
+  const loadData = () => {
     try {
       const storedBanners = localStorage.getItem(BANNERS_STORAGE_KEY);
       if (storedBanners) {
@@ -72,18 +78,27 @@ export default function Home() {
       } else {
         setBanners(initialBanners);
       }
+
+      const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (storedProducts) {
+        setProducts(JSON.parse(storedProducts));
+      } else {
+        setProducts(initialProducts);
+      }
+
     } catch(error) {
-      console.error("Failed to parse banners from localStorage", error);
+      console.error("Failed to parse data from localStorage", error);
       setBanners(initialBanners);
+      setProducts(initialProducts);
     }
+  }
+
+  useEffect(() => {
+    loadData();
 
     const handleStorageChange = (event: StorageEvent) => {
-        if (event.key === BANNERS_STORAGE_KEY && event.newValue) {
-            try {
-                setBanners(JSON.parse(event.newValue));
-            } catch (error) {
-                console.error("Failed to parse banners from storage event", error);
-            }
+        if (event.key === BANNERS_STORAGE_KEY || event.key === PRODUCTS_STORAGE_KEY) {
+            loadData();
         }
     }
     
@@ -175,3 +190,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

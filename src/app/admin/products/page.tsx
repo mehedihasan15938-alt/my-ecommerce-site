@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { products, categories, brands } from "@/lib/mock-data";
+import { products as initialProducts, categories, brands } from "@/lib/mock-data";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { Upload, PlusCircle, Edit, Trash } from "lucide-react";
@@ -32,15 +32,39 @@ const productSchema = z.object({
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
+type Product = typeof initialProducts[0];
+
+const PRODUCTS_STORAGE_KEY = 'barakha-shop-products';
 
 export default function AdminProductsPage() {
   const { toast } = useToast();
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [currentProducts, setCurrentProducts] = useState(products.slice(0, 10));
+  const [currentProducts, setCurrentProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    try {
+      const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (storedProducts) {
+        setCurrentProducts(JSON.parse(storedProducts));
+      } else {
+        setCurrentProducts(initialProducts);
+      }
+    } catch (error) {
+      console.error("Failed to parse products from localStorage", error);
+      setCurrentProducts(initialProducts);
+    }
+  }, []);
+  
+  const updateProducts = (newProducts: Product[]) => {
+      setCurrentProducts(newProducts);
+      localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(newProducts));
+       window.dispatchEvent(new Event('storage'));
+  }
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
+    defaultValues: { name: "", description: "", price: 0, stock: 0, category: "", brand: "" }
   });
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -78,7 +102,7 @@ export default function AdminProductsPage() {
       return;
     }
     
-    const newProduct = {
+    const newProduct: Product = {
         ...data,
         id: `prod_${Date.now()}`,
         images: [imageUrl],
@@ -87,8 +111,7 @@ export default function AdminProductsPage() {
         discountedPrice: null,
     };
 
-    // In a real app, you would save this to your database.
-    setCurrentProducts(prev => [newProduct, ...prev]);
+    updateProducts([newProduct, ...currentProducts]);
 
     setIsUploading(false);
     toast({
@@ -100,8 +123,8 @@ export default function AdminProductsPage() {
   };
 
   const deleteProduct = (productId: string) => {
-    // In a real app, you would also delete this from your database and storage.
-    setCurrentProducts(prev => prev.filter(p => p.id !== productId));
+    const updatedProducts = currentProducts.filter(p => p.id !== productId);
+    updateProducts(updatedProducts);
     toast({
       title: "Product Deleted",
       description: "The product has been removed.",
@@ -220,7 +243,7 @@ export default function AdminProductsPage() {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {currentProducts.map(product => (
+                        {currentProducts.slice(0, 10).map(product => (
                             <TableRow key={product.id}>
                                 <TableCell>
                                     <Image src={product.images[0]} alt={product.name} width={48} height={48} className="rounded-md object-cover" />
@@ -253,3 +276,5 @@ export default function AdminProductsPage() {
     </div>
   );
 }
+
+    

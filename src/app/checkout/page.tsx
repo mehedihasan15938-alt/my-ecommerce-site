@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -13,8 +14,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import Image from "next/image";
-import { products } from "@/lib/mock-data";
+import { products as initialProducts } from "@/lib/mock-data";
 import { useToast } from "@/hooks/use-toast";
+import { useState, useEffect } from 'react';
 
 const checkoutSchema = z.object({
   billingAddress: z.object({
@@ -34,9 +36,26 @@ const checkoutSchema = z.object({
 });
 
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
+const PRODUCTS_STORAGE_KEY = 'barakha-shop-products';
 
 export default function CheckoutPage() {
   const { toast } = useToast();
+  const [products, setProducts] = useState(initialProducts);
+
+  useEffect(() => {
+    try {
+      const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (storedProducts) {
+        setProducts(JSON.parse(storedProducts));
+      } else {
+        setProducts(initialProducts);
+      }
+    } catch (error) {
+      console.error("Failed to parse products from localStorage", error);
+      setProducts(initialProducts);
+    }
+  }, []);
+
   const form = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
@@ -55,7 +74,7 @@ export default function CheckoutPage() {
 
   const cartItems = products.slice(0, 2);
   const subtotal = cartItems.reduce((acc, item) => acc + (item.discountedPrice || item.price), 0);
-  const shippingCost = 5.00;
+  const shippingCost = 50.00;
   const total = subtotal + shippingCost;
 
 
@@ -252,3 +271,5 @@ export default function CheckoutPage() {
     </div>
   );
 }
+
+    

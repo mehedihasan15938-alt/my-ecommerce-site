@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { products, categories, brands } from '@/lib/mock-data';
+import { products as initialProducts, categories, brands } from '@/lib/mock-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +17,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Star, List, Grid } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
-const ProductCard = ({ product, view }: { product: typeof products[0], view: 'grid' | 'list' }) => (
+type Product = typeof initialProducts[0];
+const PRODUCTS_STORAGE_KEY = 'barakha-shop-products';
+
+
+const ProductCard = ({ product, view }: { product: Product, view: 'grid' | 'list' }) => (
   <Card className={`w-full overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex ${view === 'grid' ? 'flex-col' : 'flex-row items-center'}`}>
     <CardHeader className="p-0">
       <Link href={`/products/${product.id}`} className="block">
@@ -69,6 +73,7 @@ const ProductCard = ({ product, view }: { product: typeof products[0], view: 'gr
 const MAX_PRICE = 100000;
 
 export default function ProductsPage() {
+  const [products, setProducts] = useState<Product[]>([]);
   const [filters, setFilters] = useState({
     price: [0, MAX_PRICE],
     categories: [] as string[],
@@ -77,6 +82,20 @@ export default function ProductsPage() {
   });
   const [sort, setSort] = useState('newest');
   const [view, setView] = useState<'grid' | 'list'>('grid');
+
+  useEffect(() => {
+    try {
+      const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (storedProducts) {
+        setProducts(JSON.parse(storedProducts));
+      } else {
+        setProducts(initialProducts);
+      }
+    } catch (error) {
+      console.error("Failed to parse products from localStorage", error);
+      setProducts(initialProducts);
+    }
+  }, []);
 
   const handlePriceChange = (value: number[]) => {
     setFilters(prev => ({ ...prev, price: value }));
@@ -127,12 +146,16 @@ export default function ProductsPage() {
       case 'newest':
       default:
         // Assuming higher ID is newer, for mock data
-        result.sort((a, b) => parseInt(b.id.split('_')[1]) - parseInt(a.id.split('_')[1]));
+        result.sort((a, b) => {
+            const a_timestamp = parseInt(a.id.split('_')[1] || '0');
+            const b_timestamp = parseInt(b.id.split('_')[1] || '0');
+            return b_timestamp - a_timestamp;
+        });
         break;
     }
 
     return result;
-  }, [filters, sort]);
+  }, [products, filters, sort]);
   
   const clearFilters = () => {
     setFilters({
@@ -252,3 +275,5 @@ export default function ProductsPage() {
     </div>
   );
 }
+
+    

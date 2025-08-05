@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
-import { products as allProducts } from '@/lib/mock-data';
+import { products as initialProducts } from '@/lib/mock-data';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
@@ -21,7 +21,9 @@ import Link from 'next/link';
 import { useToast } from "@/hooks/use-toast";
 
 type Review = { id: number; author: string; rating: number; comment: string };
-type Product = typeof allProducts[0];
+type Product = typeof initialProducts[0];
+
+const PRODUCTS_STORAGE_KEY = 'barakha-shop-products';
 
 const ProductCard = ({ product }: { product: Product }) => (
     <Card className="w-full max-w-sm overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
@@ -66,25 +68,39 @@ const ProductCard = ({ product }: { product: Product }) => (
 export default function ProductDetailPage() {
   const params = useParams();
   const productId = typeof params.id === 'string' ? params.id : '';
-  const product = allProducts.find(p => p.id === productId);
   
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
+  const [product, setProduct] = useState<Product | undefined>(undefined);
+
   const { toast } = useToast();
   
-  const [mainImage, setMainImage] = useState(product?.images[0] || '');
-  const [reviews, setReviews] = useState<Review[]>(product?.reviews || []);
+  const [mainImage, setMainImage] = useState('');
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [newReview, setNewReview] = useState({ author: '', rating: 0, comment: '' });
   const [recommendedProducts, setRecommendedProducts] = useState<Product[]>([]);
   const [loadingRecs, setLoadingRecs] = useState(true);
 
   useEffect(() => {
-    if (!productId) return;
+    try {
+      const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      const products = storedProducts ? JSON.parse(storedProducts) : initialProducts;
+      setAllProducts(products);
+    } catch (error) {
+      console.error("Failed to parse products from localStorage", error);
+      setAllProducts(initialProducts);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!productId || allProducts.length === 0) return;
     
     const currentProduct = allProducts.find(p => p.id === productId);
     if (!currentProduct) {
       notFound();
       return;
     }
-
+    
+    setProduct(currentProduct);
     setMainImage(currentProduct.images[0]);
     setReviews(currentProduct.reviews);
 
@@ -112,7 +128,7 @@ export default function ProductDetailPage() {
 
     fetchRecommendations();
 
-  }, [productId]);
+  }, [productId, allProducts]);
 
   if (!product) {
     // This will be handled by notFound() in useEffect, but good practice to have a guard
@@ -298,3 +314,5 @@ export default function ProductDetailPage() {
     </div>
   );
 }
+
+    
