@@ -104,8 +104,8 @@ export default function AdminProductsPage() {
     } catch (error: any) {
       console.error("Image upload failed:", error);
       let description = "An unexpected error occurred. Please try again.";
-      if (error.message && error.message.includes('security policy')) {
-          description = "You do not have permission to upload. Please check your Supabase Storage security policies."
+       if (error.message && error.message.includes('security policy')) {
+          description = "You do not have permission to upload. Please check your Supabase Storage security policies for the 'products' bucket to ensure authenticated users can insert objects."
       }
       toast({
         title: "Image Upload Failed",
