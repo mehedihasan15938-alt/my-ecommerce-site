@@ -82,7 +82,7 @@ export default function AdminBannersPage() {
     try {
       const filePath = `banners/${Date.now()}_${imageFile.name}`;
       const { data: uploadData, error } = await supabase.storage
-        .from('banners') // Make sure you have a 'banners' bucket in Supabase
+        .from('banners')
         .upload(filePath, imageFile);
 
       if (error) {
@@ -97,9 +97,13 @@ export default function AdminBannersPage() {
 
     } catch (error: any) {
       console.error("Image upload failed:", error);
+      let description = "An unexpected error occurred. Please try again.";
+      if (error.message && error.message.includes('security policy')) {
+          description = "You do not have permission to upload. Please check your Supabase Storage security policies."
+      }
       toast({
         title: "Image Upload Failed",
-        description: `Error: ${error.message}. Please check your Supabase Storage rules and network connection.`,
+        description: description,
         variant: "destructive",
       });
       setIsUploading(false);
