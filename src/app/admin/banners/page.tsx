@@ -22,10 +22,12 @@ const bannerSchema = z.object({
 
 type BannerFormValues = z.infer<typeof bannerSchema>;
 
-const initialBanners = [
-    { id: 'banner-1', title: 'Electronics Sale', imageUrl: 'https://placehold.co/1200x400.png' },
-    { id: 'banner-2', title: 'Fashion Promo', imageUrl: 'https://placehold.co/1200x400.png' },
-];
+const initialBanners = Array.from({ length: 20 }, (_, i) => ({
+    id: `banner-${i + 1}`, 
+    title: `Banner Ad ${i + 1}`, 
+    imageUrl: 'https://placehold.co/1200x400.png' 
+}));
+
 
 const BANNERS_STORAGE_KEY = 'barakha-shop-banners';
 
@@ -39,10 +41,13 @@ export default function AdminBannersPage() {
     try {
       const storedBanners = localStorage.getItem(BANNERS_STORAGE_KEY);
       if (storedBanners) {
-        setBanners(JSON.parse(storedBanners));
-      } else {
-        setBanners(initialBanners);
+        const parsedBanners = JSON.parse(storedBanners);
+        if (parsedBanners.length > 0) {
+            setBanners(parsedBanners);
+            return;
+        }
       }
+      setBanners(initialBanners);
     } catch (error) {
         console.error("Failed to parse banners from localStorage", error);
         setBanners(initialBanners);
@@ -99,7 +104,7 @@ export default function AdminBannersPage() {
       console.error("Image upload failed:", error);
       let description = "An unexpected error occurred. Please try again.";
       if (error.message && error.message.includes('security policy')) {
-          description = "You do not have permission to upload. Please check your Supabase Storage security policies for the 'banners' bucket to ensure authenticated users can insert objects."
+          description = "You do not have permission to upload. Please check your Supabase Storage RLS policies for the 'banners' bucket to ensure authenticated users can insert objects."
       }
       toast({
         title: "Image Upload Failed",

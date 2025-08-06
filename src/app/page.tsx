@@ -120,44 +120,48 @@ export default function Home() {
       <Header />
       <main className="flex-grow bg-background">
         {/* Hero Section */}
-        <section className="py-2">
-          <div className="container mx-auto px-4">
-            <Carousel
-              plugins={[plugin.current]}
-              opts={{
-                align: "start",
-                loop: true,
-              }}
-              className="w-full"
-              onMouseEnter={() => plugin.current.stop()}
-              onMouseLeave={() => plugin.current.play()}
-            >
-              <CarouselContent>
-                {banners.map((banner) => (
-                    <CarouselItem key={banner.id}>
-                        <Image src={banner.imageUrl} alt={banner.title} width={1200} height={400} className="rounded-lg w-full" data-ai-hint={banner.hint || "banner image"} />
-                    </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="left-4" />
-              <CarouselNext className="right-4" />
-            </Carousel>
-          </div>
-        </section>
+        {banners.length > 0 && (
+          <section className="py-2">
+            <div className="container mx-auto px-4">
+              <Carousel
+                plugins={[plugin.current]}
+                opts={{
+                  align: "start",
+                  loop: true,
+                }}
+                className="w-full"
+                onMouseEnter={() => plugin.current.stop()}
+                onMouseLeave={() => plugin.current.play()}
+              >
+                <CarouselContent>
+                  {banners.map((banner) => (
+                      <CarouselItem key={banner.id}>
+                          <Image src={banner.imageUrl} alt={banner.title} width={1200} height={400} className="rounded-lg w-full" data-ai-hint={banner.hint || "banner image"} />
+                      </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="left-4" />
+                <CarouselNext className="right-4" />
+              </Carousel>
+            </div>
+          </section>
+        )}
 
         {/* Featured Products */}
-        <section className="py-8">
-          <div className="container mx-auto px-4">
-            <div className="bg-white p-6 shadow-md rounded-lg">
-                <h2 className="text-2xl font-bold mb-4 font-headline text-primary">Featured Products</h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {featuredProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                ))}
-                </div>
+        {featuredProducts.length > 0 && (
+          <section className="py-8">
+            <div className="container mx-auto px-4">
+              <div className="bg-white p-6 shadow-md rounded-lg">
+                  <h2 className="text-2xl font-bold mb-4 font-headline text-primary">Featured Products</h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {featuredProducts.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                  ))}
+                  </div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Banner Section */}
         <section className="py-8">
@@ -178,18 +182,20 @@ export default function Home() {
         </section>
 
         {/* New Arrivals */}
-        <section className="py-8">
-          <div className="container mx-auto px-4">
-              <div className="bg-white p-6 shadow-md rounded-lg">
-                <h2 className="text-2xl font-bold mb-4 font-headline text-primary">New Arrivals</h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {newArrivals.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                ))}
-                </div>
+        {newArrivals.length > 0 && (
+          <section className="py-8">
+            <div className="container mx-auto px-4">
+                <div className="bg-white p-6 shadow-md rounded-lg">
+                  <h2 className="text-2xl font-bold mb-4 font-headline text-primary">New Arrivals</h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {newArrivals.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                  ))}
+                  </div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
         
 
       </main>
