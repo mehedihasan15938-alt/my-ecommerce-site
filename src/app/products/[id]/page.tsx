@@ -19,6 +19,7 @@ import { getProductRecommendations } from '@/ai/flows/product-recommendations';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Link from 'next/link';
 import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from '@/components/ui/skeleton';
 
 type Review = { id: number; author: string; rating: number; comment: string };
 type Product = typeof initialProducts[0];
@@ -74,11 +75,12 @@ export default function ProductDetailPage() {
 
   const { toast } = useToast();
   
-  const [mainImage, setMainImage] = useState('');
+  const [mainImage, setMainImage] = useState<string | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [newReview, setNewReview] = useState({ author: '', rating: 0, comment: '' });
   const [recommendedProducts, setRecommendedProducts] = useState<Product[]>([]);
   const [loadingRecs, setLoadingRecs] = useState(true);
+  const [loadingProduct, setLoadingProduct] = useState(true);
 
   useEffect(() => {
     let products: Product[] = initialProducts;
@@ -92,9 +94,12 @@ export default function ProductDetailPage() {
       products = initialProducts;
     }
     setAllProducts(products);
+    setLoadingProduct(false);
   }, []);
 
   useEffect(() => {
+    if (loadingProduct) return;
+
     if (!product) {
       if(allProducts.length > 0) notFound();
       return;
@@ -129,10 +134,41 @@ export default function ProductDetailPage() {
         fetchRecommendations();
     }
 
-  }, [productId, allProducts, product]);
+  }, [productId, allProducts, product, loadingProduct]);
 
-  if (!product) {
-    return null;
+  if (loadingProduct || !product) {
+    return (
+        <div className="flex flex-col min-h-screen">
+            <Header />
+            <main className="container mx-auto px-4 my-8 flex-grow">
+                 <Card>
+                    <div className="grid md:grid-cols-2 gap-8 p-8">
+                        <div>
+                            <Skeleton className="w-full h-[600px] rounded-lg" />
+                            <div className="flex gap-2 mt-4">
+                                <Skeleton className="w-20 h-20 rounded-lg" />
+                                <Skeleton className="w-20 h-20 rounded-lg" />
+                                <Skeleton className="w-20 h-20 rounded-lg" />
+                            </div>
+                        </div>
+                        <div className="space-y-4">
+                            <Skeleton className="h-6 w-1/4" />
+                            <Skeleton className="h-10 w-3/4" />
+                            <Skeleton className="h-6 w-1/2" />
+                            <Skeleton className="h-12 w-1/3" />
+                            <Skeleton className="h-24 w-full" />
+                            <Skeleton className="h-6 w-1/4" />
+                             <div className="flex gap-4">
+                                <Skeleton className="h-12 w-40" />
+                                <Skeleton className="h-12 w-40" />
+                            </div>
+                        </div>
+                    </div>
+                </Card>
+            </main>
+            <Footer />
+        </div>
+    )
   }
 
   const handleReviewSubmit = (e: React.FormEvent) => {
@@ -162,23 +198,29 @@ export default function ProductDetailPage() {
           <div className="grid md:grid-cols-2 gap-8 p-8">
             {/* Image Gallery */}
             <div>
-              <div className="relative overflow-hidden rounded-lg group border">
-                <Image 
-                    src={mainImage} 
-                    alt={product.name} 
-                    width={600} 
-                    height={600} 
-                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-125"
-                    data-ai-hint="product image"
-                />
-              </div>
-              <div className="flex gap-2 mt-4">
-                {product.images.map((img, idx) => (
-                  <button key={idx} onClick={() => setMainImage(img)} className={`border-2 rounded-lg overflow-hidden ${mainImage === img ? 'border-primary' : 'border-transparent'}`}>
-                    <Image src={img} alt={`${product.name} thumbnail ${idx + 1}`} width={80} height={80} className="object-cover" />
-                  </button>
-                ))}
-              </div>
+              {mainImage ? (
+                <>
+                <div className="relative overflow-hidden rounded-lg group border">
+                    <Image 
+                        src={mainImage} 
+                        alt={product.name} 
+                        width={600} 
+                        height={600} 
+                        className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-125"
+                        data-ai-hint="product image"
+                    />
+                </div>
+                <div className="flex gap-2 mt-4">
+                    {product.images.map((img, idx) => (
+                    <button key={idx} onClick={() => setMainImage(img)} className={`border-2 rounded-lg overflow-hidden ${mainImage === img ? 'border-primary' : 'border-transparent'}`}>
+                        <Image src={img} alt={`${product.name} thumbnail ${idx + 1}`} width={80} height={80} className="object-cover" />
+                    </button>
+                    ))}
+                </div>
+                </>
+              ) : (
+                <Skeleton className="w-full h-[600px]" />
+              )}
             </div>
 
             {/* Product Details */}
