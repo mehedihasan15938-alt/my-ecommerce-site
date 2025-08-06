@@ -129,8 +129,8 @@ export default function Home() {
                 loop: true,
               }}
               className="w-full"
-              onMouseEnter={plugin.current.stop}
-              onMouseLeave={plugin.current.reset}
+              onMouseEnter={() => plugin.current.stop()}
+              onMouseLeave={() => plugin.current.play()}
             >
               <CarouselContent>
                 {banners.map((banner) => (
