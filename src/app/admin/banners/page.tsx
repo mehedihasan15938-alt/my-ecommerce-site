@@ -103,7 +103,7 @@ export default function AdminBannersPage() {
     } catch (error: any) {
       console.error("Image upload failed:", error);
       let description = "An unexpected error occurred. Please try again.";
-      if (error.message && error.message.includes('security policy')) {
+      if (error.message && (error.message.includes('security policy') || error.message.includes('new row violates'))) {
           description = "You do not have permission to upload. Please check your Supabase Storage RLS policies for the 'banners' bucket to ensure authenticated users can insert objects."
       }
       toast({
