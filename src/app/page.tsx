@@ -10,7 +10,8 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { products as initialProducts } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import Autoplay from "embla-carousel-autoplay"
 
 type Product = typeof initialProducts[0];
 
@@ -66,6 +67,9 @@ const PRODUCTS_STORAGE_KEY = 'barakha-shop-products';
 export default function Home() {
   const [banners, setBanners] = useState<{id: string, title: string, imageUrl: string, hint?: string}[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const plugin = useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true })
+  );
 
   const featuredProducts = products.slice(0, 10);
   const newArrivals = products.slice(10, 20);
@@ -119,11 +123,14 @@ export default function Home() {
         <section className="py-2">
           <div className="container mx-auto px-4">
             <Carousel
+              plugins={[plugin.current]}
               opts={{
                 align: "start",
                 loop: true,
               }}
               className="w-full"
+              onMouseEnter={plugin.current.stop}
+              onMouseLeave={plugin.current.reset}
             >
               <CarouselContent>
                 {banners.map((banner) => (
