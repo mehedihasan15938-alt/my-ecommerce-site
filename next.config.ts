@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'hbqhbesdupqflpvujxre.supabase.co',
+        hostname: 'hvksogfjabdkjqjbxaze.supabase.co',
         port: '',
         pathname: '/**',
       }
